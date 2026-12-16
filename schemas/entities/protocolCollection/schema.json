@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/protocolCollection/schema.json",
-  "meta:version": "1.0.0-draft.3",
+  "meta:version": "1.0.0-draft.4",
   "$async": true,
   "type": "object",
   "title": "EGA protocol collection metadata schema",
@@ -29,6 +29,46 @@
       "creator_id": ["orcid:0000-0002-7747-6256"],
       "confidence": 1.0,
       "mapping_date": "2026-07-17"
+    },
+    {
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "egav1crg.1:ExperimentRequest",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1.0,
+      "mapping_date": "2026-12-11",
+      "$comment": "The main difference between v1 and v2+ is that in the v2+ we are separating the protocols (which in v1 were 'implicit' in the experiment and analysis) from their execution (process)."
+    },
+    {
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "egav1ebi:SRA.experiment.xsd#ExperimentType",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1.0,
+      "mapping_date": "2026-12-11",
+      "$comment": "The main difference between v1 and v2+ is that in the v2+ we are separating the protocols (which in v1 were 'implicit' in the experiment and analysis) from their execution (process)."
+    },
+    {
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "egav1crg.1:AnalysisRequest",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1.0,
+      "mapping_date": "2026-12-11",
+      "$comment": "The main difference between v1 and v2+ is that in the v2+ we are separating the protocols (which in v1 were 'implicit' in the experiment and analysis) from their execution (process)."
+    },
+    {
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1.0,
+      "mapping_date": "2026-12-11",
+      "$comment": "The main difference between v1 and v2+ is that in the v2+ we are separating the protocols (which in v1 were 'implicit' in the experiment and analysis) from their execution (process)."
     }
   ],
   "required": ["@id", "@type", "title", "version", "hadMember", "inSubmission"],
@@ -67,6 +107,17 @@
       ]
     },
     "title": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:SRA.experiment.xsd#ExperimentType/TITLE",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/label"
@@ -78,6 +129,26 @@
       ]
     },
     "description": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:narrowMatch",
+          "object_id": "egav1crg.1:ExperimentRequest#design_description",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.8,
+          "mapping_date": "2026-12-16"
+        },
+        {
+          "predicate_id": "skos:narrowMatch",
+          "object_id": "egav1ebi:SRA.experiment.xsd#LibraryType/DESIGN_DESCRIPTION",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.8,
+          "mapping_date": "2026-12-16"
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/description"
@@ -100,6 +171,18 @@
     },
     "hadMember": {
       "title": "Had member",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:relatedMatch",
+          "object_id": "egav1ebi:SRA.common.xsd#PipelineType/PIPE_SECTION",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.84,
+          "mapping_date": "2026-12-16",
+          "$comment": "These steps may belong to EGA v2+ protocols as a single protocol or multiple. To be taken into account. Also, EGA v1 has step order, but so far we have not introduced P-plan order in EGA v2+. So far in EGA there are only 1344 experiments using this PIPE_SECTION, out of the 1.2 million --> Underused so far"
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/hadMember"
@@ -129,6 +212,68 @@
     },
     "isPartOf": {
       "title": "Is part of",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:ExperimentRequest#study_accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11",
+          "$comment": "Resolve the study in the submission namespace"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:ExperimentRequest#study_provisional_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11",
+          "$comment": "Resolve the study in the submission namespace"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:SRA.experiment.xsd#ExperimentType/STUDY_REF",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11",
+          "$comment": "Resolve the study in the submission namespace"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:AnalysisRequest#study_accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11",
+          "$comment": "Resolve the study in the submission namespace"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:AnalysisRequest#study_provisional_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11",
+          "$comment": "Resolve the study in the submission namespace"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/STUDY_REF",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11",
+          "$comment": "Resolve the study in the submission namespace"
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/isPartOf"
@@ -168,6 +313,18 @@
       ]
     },
     "isBasedOn": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:relatedMatch",
+          "object_id": "egav1ebi:SRA.experiment.xsd#ExperimentType/EXPERIMENT_LINKS/EXPERIMENT_LINK",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.7,
+          "mapping_date": "2026-12-11",
+          "$comment": "To be used only where the supplied link identifies the plan/publication on which this collection is based."
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/isBasedOn"

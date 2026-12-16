@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/policy/schema.json",
-  "meta:version": "1.0.0-draft.3",
+  "meta:version": "1.0.0-draft.4",
   "$async": true,
   "type": "object",
   "title": "EGA policy metadata schema",
@@ -21,22 +21,18 @@
       "$comment": "An EGA policy is a specialised DCMI Policy describing controlled-access data-use terms."
     },
     {
-      "predicate_id": "skos:exactMatch",
-      "object_id": "egav1crg.2:policy_create",
+      "predicate_id": "skos:closeMatch",
+      "object_id": "egav1crg.2:PolicyRequestBase",
       "mapping_justification": "semapv:ManualMappingCuration",
-      "subject_match_field": "rdfs:label",
-      "object_match_field": "rdfs:label",
       "author_id": ["orcid:0000-0002-7747-6256"],
       "creator_id": ["orcid:0000-0002-7747-6256"],
       "confidence": 1.0,
       "mapping_date": "2026-07-22"
     },
     {
-      "predicate_id": "skos:exactMatch",
-      "object_id": "egav1ebi:Policy",
+      "predicate_id": "skos:closeMatch",
+      "object_id": "egav1ebi:EGA.policy.xsd#PolicyType",
       "mapping_justification": "semapv:ManualMappingCuration",
-      "subject_match_field": "rdfs:label",
-      "object_match_field": "rdfs:label",
       "author_id": ["orcid:0000-0002-7747-6256"],
       "creator_id": ["orcid:0000-0002-7747-6256"],
       "confidence": 1.0,
@@ -88,6 +84,26 @@
     "title": {
       "title": "Policy title",
       "description": "A human-readable name for the policy.",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1crg.2:PolicyRequestBase#title",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1ebi:EGA.policy.xsd#PolicyType/TITLE",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        }
+      ],
       "allOf": [
         { "$ref": "../../common/schema.json#/$defs/label" }
       ],
@@ -133,6 +149,24 @@
           "confidence": 1.0,
           "mapping_date": "2026-07-22",
           "comment": "The mapping relation is 'reverse': 'governs' is the reverse of 'governedBy'."
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.2:PolicyRequestBase#dac_accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:EGA.policy.xsd#PolicyType/DAC_REF",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
         }
       ],
       "allOf": [
@@ -172,6 +206,24 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 1.0,
           "mapping_date": "2026-07-22"
+        },
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1crg.2:PolicyRequestBase#policy_text",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1ebi:EGA.policy.xsd#PolicyType/POLICY_TEXT",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
         }
       ],
       "minLength": 1,
@@ -206,6 +258,25 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 1.0,
           "mapping_date": "2026-07-22"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.2:PolicyRequestBase#policy_url",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-15"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:EGA.policy.xsd#PolicyType/POLICY_FILE",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-15",
+          "$comment": "We'll need to resolve the submitted policy file (which sometimes is not resolvable) to an accessible document URI."
         }
       ],
       "format": "uri",
@@ -232,6 +303,24 @@
           "confidence": 1.0,
           "mapping_date": "2026-07-22",
           "$comment": "The authoritative owner is the EGA Policy entity; the Beacon mapping describes the DUO data shape only."
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.2:PolicyRequestBase#ducs",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:EGA.policy.xsd#PolicyType/DATA_USES",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
         }
       ],
       "uniqueItems": true,
@@ -329,10 +418,8 @@
         },
         {
             "predicate_id": "skos:closeMatch",
-            "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/DATASET_LINKS",
+            "object_id": "egav1ebi:EGA.policy.xsd#PolicyType/POLICY_LINKS/POLICY_LINK",
             "mapping_justification": "semapv:ManualMappingCuration",
-            "subject_match_field": "rdfs:label",
-            "object_match_field": "rdfs:label",
             "author_id": ["orcid:0000-0002-7747-6256"],
             "creator_id": ["orcid:0000-0002-7747-6256"],
             "confidence": 1.0,

@@ -1,12 +1,32 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/study/schema.json",
-    "meta:version": "1.0.0-draft.5",
+    "meta:version": "1.0.0-draft.6",
     "$async": true,
     "type": "object",
     "title": "EGA study metadata schema",
     "description": "Compilation of Protocol Collections (e.g., examinations, analyses or critical inspections) applied to investigate a particular topic within the context of a given Project.",
     "@context": "./context.jsonld",
+    "meta:sssomMappings": [
+        {
+            "predicate_id": "skos:closeMatch",
+            "object_id": "egav1crg.1:StudyRequest",
+            "mapping_justification": "semapv:ManualMappingCuration",
+            "author_id": ["orcid:0000-0002-7747-6256"],
+            "creator_id": ["orcid:0000-0002-7747-6256"],
+            "confidence": 1,
+            "mapping_date": "2026-12-11"
+        },
+        {
+            "predicate_id": "skos:closeMatch",
+            "object_id": "egav1ebi:SRA.study.xsd#StudyType",
+            "mapping_justification": "semapv:ManualMappingCuration",
+            "author_id": ["orcid:0000-0002-7747-6256"],
+            "creator_id": ["orcid:0000-0002-7747-6256"],
+            "confidence": 1,
+            "mapping_date": "2026-12-11"
+        }
+    ],
     "required": [
         "@id",
         "@type",
@@ -38,18 +58,6 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-07-07"
-                },
-                {
-                    "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1crg.1:-accession_id--studies/post#accession_id",
-                    "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:comment",
-                    "object_match_field": "rdfs:comment",
-                    "author_id": ["orcid:0000-0002-7747-6256"],
-                    "creator_id": ["orcid:0000-0002-7747-6256"],
-                    "confidence": 1.0,
-                    "mapping_date": "2026-07-07",
-                    "$comment": "The only difference is that this @id is a CURIE or a URI, while the common Study's accession is just the string identifier."
                 }
             ],
             "allOf": [
@@ -86,15 +94,21 @@
                 },
                 {
                     "predicate_id": "skos:exactMatch",
-                    "object_id": "egav1crg.1:-accession_id--studies/post#title",
+                    "object_id": "egav1crg.1:StudyRequest#title",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
-                    "mapping_date": "2026-07-07",
-                    "$comment": "The only difference is that this @id is a CURIE or a URI, while the common Study's accession is just the string identifier."
+                    "mapping_date": "2026-07-07"
+                },
+                {
+                    "predicate_id": "skos:exactMatch",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/DESCRIPTOR/STUDY_TITLE",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-11"
                 }
             ],
             "allOf": [
@@ -106,7 +120,19 @@
             ]
         },
         "alternativeTitle": {
-            "$ref": "../../common/schema.json#/$defs/alternativeLabels"
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#ObjectType/@alias",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.6,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "With the submitted EGAv1 alias as an alternative label and its account namespace (e.g., centername) we could resolve references."
+                }
+            ],
+            "allOf": [{ "$ref": "../../common/schema.json#/$defs/alternativeLabels" }]
         },
         "description": {
             "meta:sssomMappings": [
@@ -123,26 +149,33 @@
                 },
                 {
                     "predicate_id": "skos:exactMatch",
-                    "object_id": "egav1crg.1:-accession_id--studies/post#description",
+                    "object_id": "egav1crg.1:StudyRequest#description",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-07-07",
-                    "$comment": "The only difference is that this @id is a CURIE or a URI, while the common Study's accession is just the string identifier."
+                    "$comment": "Preserve both the abstract and extended description when supplied."
                 },
                 {
                     "predicate_id": "skos:exactMatch",
-                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/STUDY_ABSTRACT",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/DESCRIPTOR/STUDY_DESCRIPTION",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:comment",
-                    "object_match_field": "rdfs:comment",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
-                    "mapping_date": "2026-07-07"
+                    "mapping_date": "2026-07-07",
+                    "$comment": "Preserve both the abstract and extended description when supplied."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/DESCRIPTOR/STUDY_ABSTRACT",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "Preserve both the abstract and extended description when supplied."
                 }
             ],
             "allOf": [
@@ -154,6 +187,17 @@
             ]
         },
         "keyword": {
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:StudyRequest#custom_tags",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11"
+                }
+            ],
             "allOf": [
                 {
                     "$ref": "../../common/schema.json#/$defs/keywords"
@@ -165,6 +209,37 @@
             "type": "array",
             "title": "Study Design",
             "description": "Study design components of the study, which describe the method of investigating particular types of research questions or solving particular types of problems.",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1crg.1:StudyRequest#study_type",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.7,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "The EGA v1 study types are a bit of a mixture between study designs and assay technologies used (e.g., WGS, case-control)."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/DESCRIPTOR/STUDY_TYPE/@existing_study_type",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.7,
+                    "mapping_date": "2026-12-11"
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/DESCRIPTOR/STUDY_TYPE/@new_study_type",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.7,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "Curate a study design term only where the supplied study classification describes a design."
+                }
+            ],
             "uniqueItems": true,
             "minItems": 1,
             "items": {
@@ -232,6 +307,25 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-07-07"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:StudyRequest#pubmed_ids",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-11"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/STUDY_LINKS/STUDY_LINK",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "It would be similar to XREF_LINK with DB=PUBMED. Format each PMID as a pubmed:identifier."
                 }
             ],
             "allOf": [
@@ -313,15 +407,44 @@
                     "mapping_date": "2026-07-07"
                 },
                 {
-                    "predicate_id": "skos:exactMatch",
-                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/STUDY_LINKS",
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/STUDY_LINKS/STUDY_LINK",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
-                    "confidence": 1.0,
-                    "mapping_date": "2026-07-07"
+                    "confidence": 0.9,
+                    "mapping_date": "2026-07-07",
+                    "$comment": "Ideally we only would prefer a specific v2+ relationship when its role is known, but if not know, relatedResource would do."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:StudyRequest#repositories",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "Resolve repository and local identifier or use the supplied resource URL."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/DESCRIPTOR/RELATED_STUDIES/RELATED_STUDY/RELATED_LINK",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "Resolve repository and local identifier or use the supplied resource URL."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/DESCRIPTOR/PROJECT_ID",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "Resolve the historical (and theoretically deprecated) numeric NCBI Genome Project identifier."
                 }
             ],
             "minLength": 1,
@@ -455,6 +578,26 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-07-07"
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.study.xsd#StudyType/DESCRIPTOR/CENTER_NAME",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.7,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "Resolve the named center and its role in the study."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#ObjectType/@center_name",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.7,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "On a Study, resolve the submitting center and assign its documented role."
                 }
             ],
             "allOf": [
@@ -560,6 +703,68 @@
         "hasProtocolCollection": {
             "title": "Has Protocol Collections",
             "description": "Protocol collections that are part of this study.",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#ExperimentType/STUDY_REF",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the experiment). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1crg.1:ExperimentRequest#study_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the experiment). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1crg.1:ExperimentRequest#study_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the experiment). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/STUDY_REF",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the analysis). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#study_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the analysis). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#study_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the analysis). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                }
+            ],
             "allOf": [
                 { "$ref": "../../common/schema.json#/$defs/hasPart" },
                 {

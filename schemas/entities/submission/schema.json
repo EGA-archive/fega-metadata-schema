@@ -1,12 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/submission/schema.json",
-  "meta:version": "1.0.0-draft.5",
+  "meta:version": "1.0.0-draft.6",
   "$async": true,
   "type": "object",
   "title": "EGA Submission metadata schema",
   "description": "Administrative metadata for an EGA Submission, the authoritative container that owns EGA entities and records who may view or edit them.",
   "@context": "./context.jsonld",
+  "meta:sssomMappings": [
+    {
+      "predicate_id": "skos:closeMatch",
+      "object_id": "egav1crg.1:SubmissionRequest",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1,
+      "mapping_date": "2026-12-11"
+    },
+    {
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "egav1ebi:SRA.submission.xsd#SubmissionType",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1,
+      "mapping_date": "2026-12-11",
+      "$comment": "A 'submission' at the EBI is just a relatedMatch, as opposed to a closeMatch, because it represents a different concept: in ENA's and EGAv1EBI's model, a submission is just the 'upload' of a metadata payload, whereas in EGAv1CRG and EGA v2+, a submission is a self-encompassing compilation of entities through which ownership of these is defined."
+    }
+  ],
   "required": ["@id", "@type", "title", "status", "components"],
   "allOf": [
     {
@@ -48,6 +69,26 @@
     "title": {
       "title": "Submission title",
       "description": "A human-readable administrative name for the Submission.",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1crg.1:SubmissionRequest#title",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1ebi:SRA.submission.xsd#SubmissionType/TITLE",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/label"
@@ -62,6 +103,27 @@
     "description": {
       "title": "Submission description",
       "description": "A brief administrative description of the Submission.",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1crg.1:SubmissionRequest#description",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:relatedMatch",
+          "object_id": "egav1ebi:SRA.submission.xsd#SubmissionType/@submission_comment",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.7,
+          "mapping_date": "2026-12-11",
+          "$comment": "Retain a descriptive submission comment if it describes the submission."
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/description"
@@ -105,15 +167,13 @@
       "meta:sssomMappings": [
         {
           "predicate_id": "skos:closeMatch",
-          "object_id": "egav1crg.1:post#collaborators",
+          "object_id": "egav1crg.1:SubmissionRequest#collaborators",
           "mapping_justification": "semapv:ManualMappingCuration",
-          "subject_match_field": "rdfs:comment",
-          "object_match_field": "rdfs:comment",
-          "match_string": "status",
           "author_id": ["orcid:0000-0002-7747-6256"],
           "creator_id": ["orcid:0000-0002-7747-6256"],
-          "confidence": 1.0,
-          "mapping_date": "2026-07-27"
+          "confidence": 1,
+          "mapping_date": "2026-12-11",
+          "$comment": "Construct one component per collaborator with role collaborator."
         }
       ],
       "allOf": [
@@ -375,7 +435,19 @@
           ],
           "properties": {
             "@id": {
-              "$ref": "../../common/schema.json#/$defs/egaStableIdentifierUserAccount"
+              "meta:sssomMappings": [
+                {
+                  "predicate_id": "skos:closeMatch",
+                  "object_id": "egav1crg.1:SubmissionRequest#collaborators/id",
+                  "mapping_justification": "semapv:ManualMappingCuration",
+                  "author_id": ["orcid:0000-0002-7747-6256"],
+                  "creator_id": ["orcid:0000-0002-7747-6256"],
+                  "confidence": 1,
+                  "mapping_date": "2026-12-11",
+                  "$comment": "Resolve the numeric user ID (from egav1crg) to the EGA user account identifier (used in EGA v2+)."
+                }
+              ],
+              "allOf": [{ "$ref": "../../common/schema.json#/$defs/egaStableIdentifierUserAccount" }]
             }
           },
           "examples": [
@@ -417,11 +489,8 @@
           "meta:sssomMappings": [
             {
               "predicate_id": "skos:exactMatch",
-              "object_id": "egav1crg.1:post#collaborators/access_type",
+              "object_id": "egav1crg.1:SubmissionRequest#collaborators/access_type",
               "mapping_justification": "semapv:ManualMappingCuration",
-              "subject_match_field": "rdfs:comment",
-              "object_match_field": "rdfs:comment",
-              "match_string": "status",
               "author_id": ["orcid:0000-0002-7747-6256"],
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,

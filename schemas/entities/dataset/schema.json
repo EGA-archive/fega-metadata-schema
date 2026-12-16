@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/dataset/schema.json",
-    "meta:version": "1.0.0-draft.5",
+    "meta:version": "1.0.0-draft.6",
     "$async": true,
     "type": "object",
     "title": "EGA dataset metadata schema",
@@ -21,22 +21,18 @@
             "$comment": "An EGA dataset is a specific type of DCAT Dataset (HealthDCAT-AP non-public), focused on controlled-access biomedical data."
         },
         {
-            "predicate_id": "skos:narrowMatch",
-            "object_id": "egav1crg.1:-accession_id--datasets/post",
+            "predicate_id": "skos:closeMatch",
+            "object_id": "egav1crg.1:DatasetRequest",
             "mapping_justification": "semapv:ManualMappingCuration",
-            "subject_match_field": "rdfs:label",
-            "object_match_field": "rdfs:label",
             "author_id": ["orcid:0000-0002-7747-6256"],
             "creator_id": ["orcid:0000-0002-7747-6256"],
             "confidence": 1.0,
             "mapping_date": "2026-02-03"
         },
         {
-            "predicate_id": "skos:narrowMatch",
+            "predicate_id": "skos:closeMatch",
             "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType",
             "mapping_justification": "semapv:ManualMappingCuration",
-            "subject_match_field": "rdfs:label",
-            "object_match_field": "rdfs:label",
             "author_id": ["orcid:0000-0002-7747-6256"],
             "creator_id": ["orcid:0000-0002-7747-6256"],
             "confidence": 1.0,
@@ -103,17 +99,6 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-01-29"
-                },
-                {
-                    "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1ebi:SRA.common.xsd#ObjectType/@accession",
-                    "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
-                    "author_id": ["orcid:0000-0002-7747-6256"],
-                    "creator_id": ["orcid:0000-0002-7747-6256"],
-                    "confidence": 1.0,
-                    "mapping_date": "2026-03-12"
                 }
             ],
             "allOf": [
@@ -148,32 +133,17 @@
                 },
                 {
                     "predicate_id": "skos:exactMatch",
-                    "object_id": "egav1crg.1:-accession_id--datasets/post#title",
+                    "object_id": "egav1crg.1:DatasetRequest#title",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-01-30"
                 },
                 {
-                    "predicate_id": "skos:closeMatch",
+                    "predicate_id": "skos:exactMatch",
                     "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/TITLE",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
-                    "author_id": ["orcid:0000-0002-7747-6256"],
-                    "creator_id": ["orcid:0000-0002-7747-6256"],
-                    "confidence": 1.0,
-                    "mapping_date": "2026-01-30"
-                },
-                {
-                    "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1ebi:SRA.common.xsd#ObjectType/@alias",
-                    "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
@@ -218,21 +188,17 @@
                 },
                 {
                     "predicate_id": "skos:exactMatch",
-                    "object_id": "egav1crg.1:-accession_id--datasets/post#description",
+                    "object_id": "egav1crg.1:DatasetRequest#description",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-01-30"
                 },
                 {
-                    "predicate_id": "skos:closeMatch",
+                    "predicate_id": "skos:exactMatch",
                     "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/DESCRIPTION",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
@@ -354,15 +320,31 @@
                     "mapping_date": "2026-01-29"
                 },
                 {
-                    "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1ebi:SRA.common.xsd#RefObjectType/IDENTIFIERS",
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#IdentifierType/EXTERNAL_ID",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:comment",
-                    "object_match_field": "rdfs:comment",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 0.9,
-                    "mapping_date": "2026-01-29"
+                    "mapping_date": "2026-12-11"
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#IdentifierType/SUBMITTER_ID",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-11"
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#IdentifierType/UUID",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-11"
                 }
             ],
             "uniqueItems": true,
@@ -467,10 +449,8 @@
                 },
                 {
                     "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/DATASET_LINKS",
+                    "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/DATASET_LINKS/DATASET_LINK",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
@@ -519,10 +499,8 @@
             "meta:sssomMappings": [
                 {
                     "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1crg.1:-accession_id--datasets/post#dataset_types",
+                    "object_id": "egav1crg.1:DatasetRequest#dataset_types",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:comment",
-                    "object_match_field": "rdfs:comment",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
@@ -530,10 +508,8 @@
                 },
                 {
                     "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1ebi:EGA.dataset.xsd#RefObjectType/DATASET_TYPE",
+                    "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/DATASET_TYPE",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:comment",
-                    "object_match_field": "rdfs:comment",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
@@ -697,19 +673,6 @@
         "status": {
             "title": "Dataset status",
             "description": "The status of the dataset, used to indicate the latest stage of its lifecycle (e.g., released, withdrawn).",
-            "meta:sssomMappings": [
-                {
-                    "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1crg.1:-accession_id--datasets/post#status",
-                    "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
-                    "author_id": ["orcid:0000-0002-7747-6256"],
-                    "creator_id": ["orcid:0000-0002-7747-6256"],
-                    "confidence": 1.0,
-                    "mapping_date": "2026-03-12"
-                }
-            ],
             "allOf": [
                 { "$ref": "../../common/schema.json#/$defs/status" }
             ],
@@ -721,52 +684,64 @@
             "description": "Indicates a resource that is part of this dataset. Its main use is to reference the datafiles that are part of this dataset, but it can also be used to reference other types of resources when the more specific properties (e.g., 'documentation') do not apply.",
             "meta:sssomMappings": [
                 {
-                    "predicate_id": "skos:broadMatch",
-                    "object_id": "egav1crg.1:-accession_id--datasets/post#run_accession_ids",
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1crg.1:DatasetRequest#run_provisional_ids",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:comment",
-                    "object_match_field": "rdfs:comment",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-01-30",
-                    "$comment": "hasPart is broader than the EGA's Run/Analysis references, as it can contain not only datafiles but also other types of resources."
+                    "$comment": "hasPart is not exactly a 1:1 to the EGA v1 Run/Analysis references, as it can contain not only datafiles but also other types of resources."
                 },
                 {
-                    "predicate_id": "skos:broadMatch",
-                    "object_id": "egav1crg.1:-accession_id--datasets/post#analysis_accession_ids",
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1crg.1:DatasetRequest#run_accession_ids",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:comment",
-                    "object_match_field": "rdfs:comment",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-01-30",
-                    "$comment": "hasPart is broader than the EGA's Run/Analysis references, as it can contain not only datafiles but also other types of resources."
+                    "$comment": "hasPart is not exactly a 1:1 to the EGA v1 Run/Analysis references, as it can contain not only datafiles but also other types of resources."
                 },
                 {
-                    "predicate_id": "skos:broadMatch",
+                    "predicate_id": "skos:relatedMatch",
                     "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/RUN_REF",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:comment",
-                    "object_match_field": "rdfs:comment",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
-                    "mapping_date": "2026-03-12",
-                    "$comment": "hasPart is broader than the EGA's Run/Analysis references, as it can contain not only datafiles but also other types of resources."
+                    "mapping_date": "2026-12-11",
+                    "$comment": "Resolve the referenced Runs or Analyses and collect their files. Deduplicate Datafiles by identifier."
                 },
                 {
-                    "predicate_id": "skos:broadMatch",
-                    "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/ANALYSIS_REF",
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1crg.1:DatasetRequest#analysis_provisional_ids",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:comment",
-                    "object_match_field": "rdfs:comment",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
-                    "mapping_date": "2026-03-12",
-                    "$comment": "hasPart is broader than the EGA's Run/Analysis references, as it can contain not only datafiles but also other types of resources."
+                    "mapping_date": "2026-12-11",
+                    "$comment": "Resolve the referenced Runs or Analyses and collect their files. Deduplicate Datafiles by identifier."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1crg.1:DatasetRequest#analysis_accession_ids",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "hasPart is not exactly a 1:1 to the EGA v1 Run/Analysis references, as it can contain not only datafiles but also other types of resources."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/ANALYSIS_REF",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-11",
+                    "$comment": "hasPart is not exactly a 1:1 to the EGA v1 Run/Analysis references, as it can contain not only datafiles but also other types of resources."
                 }
             ],
             "allOf": [
@@ -815,10 +790,8 @@
                 },
                 {
                     "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1crg.1:-accession_id--datasets/post#policy_accession_id",
+                    "object_id": "egav1crg.1:DatasetRequest#policy_accession_id",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
@@ -826,10 +799,8 @@
                 },
                 {
                     "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1ebi:EGA.dataset.xsd#RefObjectType/POLICY_REF",
+                    "object_id": "egav1ebi:EGA.dataset.xsd#DatasetType/POLICY_REF",
                     "mapping_justification": "semapv:ManualMappingCuration",
-                    "subject_match_field": "rdfs:label",
-                    "object_match_field": "rdfs:label",
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,

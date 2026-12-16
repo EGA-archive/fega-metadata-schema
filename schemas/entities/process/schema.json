@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/process/schema.json",
-    "meta:version": "1.0.0-draft.4",
+    "meta:version": "1.0.0-draft.5",
     "$async": true,
     "type": "object",
     "title": "EGA process metadata schema",
@@ -56,28 +56,68 @@
             "$comment": "The sample processing in a Phenopacket is in part a process, but the Phenopacket's definition of it has no details the actual process, just the ontology of how the sample was processed. Sort of like the protocol collection in the EGA metadata model, combined with the process."
         },
         {
-            "predicate_id": "skos:narrowMatch",
+            "predicate_id": "skos:relatedMatch",
             "object_id": "beaconRepo:analyses/defaultSchema.json",
             "mapping_justification": "semapv:ManualMappingCuration",
             "subject_match_field": "rdfs:comment",
             "object_match_field": "rdfs:comment",
             "author_id": ["orcid:0000-0002-7747-6256"],
             "creator_id": ["orcid:0000-0002-7747-6256"],
-            "confidence": 0.8,
+            "confidence": 1.0,
             "mapping_date": "2025-08-27",
             "$comment": "A Beacon 'analysis' represented in the EGA metadata model is split both into a process and a protocol"
         },
         {
-            "predicate_id": "skos:narrowMatch",
+            "predicate_id": "skos:relatedMatch",
             "object_id": "beaconRepo:runs/defaultSchema.json",
             "mapping_justification": "semapv:ManualMappingCuration",
             "subject_match_field": "rdfs:comment",
             "object_match_field": "rdfs:comment",
             "author_id": ["orcid:0000-0002-7747-6256"],
             "creator_id": ["orcid:0000-0002-7747-6256"],
-            "confidence": 0.8,
+            "confidence": 1.0,
             "mapping_date": "2025-08-27",
             "$comment": "A Beacon 'run' represented in the EGA metadata model is split both into a process and a protocol"
+        },
+        {
+            "predicate_id": "skos:relatedMatch",
+            "object_id": "egav1crg.1:RunRequest",
+            "mapping_justification": "semapv:ManualMappingCuration",
+            "author_id": ["orcid:0000-0002-7747-6256"],
+            "creator_id": ["orcid:0000-0002-7747-6256"],
+            "confidence": 1.0,
+            "mapping_date": "2026-12-16",
+            "$comment": "From a run/analysis of v1, we can reconstruct the 'activity' in each, and infer its inputs/outputs (in many cases not 1:1, unless we parse filenames). To note: v1 runs/analyses may be describing several activities (i.e., processes)."
+        },
+        {
+            "predicate_id": "skos:relatedMatch",
+            "object_id": "egav1ebi:SRA.run.xsd#RunType",
+            "mapping_justification": "semapv:ManualMappingCuration",
+            "author_id": ["orcid:0000-0002-7747-6256"],
+            "creator_id": ["orcid:0000-0002-7747-6256"],
+            "confidence": 1.0,
+            "mapping_date": "2026-12-16",
+            "$comment": "From a run/analysis of v1, we can reconstruct the 'activity' in each, and infer its inputs/outputs (in many cases not 1:1, unless we parse filenames). To note: v1 runs/analyses may be describing several activities (i.e., processes)."
+        },
+        {
+            "predicate_id": "skos:relatedMatch",
+            "object_id": "egav1crg.1:AnalysisRequest",
+            "mapping_justification": "semapv:ManualMappingCuration",
+            "author_id": ["orcid:0000-0002-7747-6256"],
+            "creator_id": ["orcid:0000-0002-7747-6256"],
+            "confidence": 1.0,
+            "mapping_date": "2026-12-16",
+            "$comment": "From a run/analysis of v1, we can reconstruct the 'activity' in each, and infer its inputs/outputs (in many cases not 1:1, unless we parse filenames). To note: v1 runs/analyses may be describing several activities (i.e., processes)."
+        },
+        {
+            "predicate_id": "skos:relatedMatch",
+            "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType",
+            "mapping_justification": "semapv:ManualMappingCuration",
+            "author_id": ["orcid:0000-0002-7747-6256"],
+            "creator_id": ["orcid:0000-0002-7747-6256"],
+            "confidence": 1.0,
+            "mapping_date": "2026-12-16",
+            "$comment": "From a run/analysis of v1, we can reconstruct the 'activity' in each, and infer its inputs/outputs (in many cases not 1:1, unless we parse filenames). To note: v1 runs/analyses may be describing several activities (i.e., processes)."
         }
     ],
     "required": [ "@id", "title", "hadProtocolCollection", "inSubmission" ],
@@ -128,15 +168,116 @@
             ]
         },
         "title": {
-            "$ref": "../../common/schema.json#/$defs/label"
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#title",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/TITLE",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.run.xsd#RunType/TITLE",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16"
+                }
+            ],
+            "allOf": [{ "$ref": "../../common/schema.json#/$defs/label" }]
         },
         "description": {
-            "$ref": "../../common/schema.json#/$defs/description"
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#description",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/DESCRIPTION",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#genome_map_description",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_TYPE/GENOME_MAP/DESCRIPTION",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16"
+                }
+            ],
+            "allOf": [
+                { "$ref": "../../common/schema.json#/$defs/description" }
+            ]
         },
         "hadProtocolCollection": {
             "type": "object",
             "title": "Had protocol collection",
             "description": "Pointer to the protocol collection that contains the protocol(s) used in this process.",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:RunRequest#experiment_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Resolve the EGA v1 'experiment' to the v2+ 'protocol collection' describing the run."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:RunRequest#experiment_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Resolve the EGA v1 'experiment' to the v2+ 'protocol collection' describing the run."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.run.xsd#RunType/EXPERIMENT_REF",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Resolve the EGA v1 'experiment' to the v2+ 'protocol collection' describing the run."
+                }
+            ],
             "allOf": [
                 {
                     "$ref": "../../common/schema.json#/$defs/relationshipItem"
@@ -238,6 +379,26 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 0.8,
                     "mapping_date": "2025-08-27"
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/@analysis_date",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "The issue with this link is that in v1 'analysis_date' was 'when this analysis was produced', but that could be interpreted as either when it starts, the end of the process, or an average in between. It's the best proxy we have, nonetheless."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.run.xsd#RunType/@run_date",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "The issue with this link is that in v1 'run_date' was 'when the run took place', but that could be interpreted as either when it starts, the end of the process, or an average in between. It's the best proxy we have, nonetheless."
                 }
             ],
             "allOf": [ {"$ref": "../../common/schema.json#/$defs/dateTime" }],
@@ -257,7 +418,27 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2025-08-19"
-                }                
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/@analysis_date",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "The issue with this link is that in v1 'analysis_date' was 'when this analysis was produced', but that could be interpreted as either when it starts, the end of the process, or an average in between. It's the best proxy we have, nonetheless."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.run.xsd#RunType/@run_date",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "The issue with this link is that in v1 'run_date' was 'when the run took place', but that could be interpreted as either when it starts, the end of the process, or an average in between. It's the best proxy we have, nonetheless."
+                }
             ],
             "allOf": [ {"$ref": "../../common/schema.json#/$defs/dateTime" }],
             "$comment": "Time sanity cannot be checked (i.e., startedAtTime < endedAtTime) natively in JSON Schema. We would either need to use downstream validation (e.g., SHACL) or AJV custom keywords."
@@ -267,6 +448,88 @@
         },
         "used": {
             "title": "Used",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:RunRequest#sample_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "In v1, the references to samples can be interpreted as the inferred input, given that there would not be multiple steps in the process."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:RunRequest#sample_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "In v1, the references to samples can be interpreted as the inferred input, given that there would not be multiple steps in the process."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#sample_accession_ids",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "In v1, the references to samples can be interpreted as the inferred input, given that there would not be multiple steps in the process."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#sample_provisional_ids",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "In v1, the references to samples can be interpreted as the inferred input, given that there would not be multiple steps in the process."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#LibraryType/SAMPLE_DESCRIPTOR",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "In v1, the references to samples can be interpreted as the inferred input, given that there would not be multiple steps in the process. We should be careful with the pooling information, even if it's an underused feature, which could be further interpreted as convergence of biomaterial inputs in a process."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/SAMPLE_REF",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "In v1, the references to samples can be interpreted as the inferred input, given that there would not be multiple steps in the process."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#SampleDescriptorType/POOL/MEMBER",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Resolve each member of the input pool. Respect default-member and read-group assignments."
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#SampleDescriptorType/POOL/DEFAULT_MEMBER",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Resolve each member of the input pool. Respect default-member and read-group assignments."
+                }
+            ],
             "allOf": [
                 {
                     "$ref": "../../common/schema.json#/$defs/used"
@@ -303,6 +566,48 @@
         },
         "generated": {
             "title": "Generated",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:RunRequest#files",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Resolve each submitted file ID to its Datafile."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#files",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Resolve each submitted file ID to its Datafile."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.run.xsd#RunType/DATA_BLOCK/FILES/FILE",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Link the execution to the Datafile represented by this FILE."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/FILES/FILE",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Link the execution to the Datafile represented by this FILE."
+                }
+            ],
             "allOf": [
                 {
                     "$ref": "../../common/schema.json#/$defs/generated"
@@ -337,6 +642,28 @@
         "wasAssociatedWith": {
             "title": "Association to agents",
             "description": "Array of relationships pointing to agents (object) associated with this process (subject). The association is to be interpreted broadly: the agent can be associated in multiple ways (e.g., modification, execution...) with the process. It is relevant to note that this array contains associations to agents, and not directly the details (e.g., each agents' role) of the association. Those details are expected to be found in the 'qualifiedAssociation' property. Therefore, for each 'agent' item in wasAssociatedWith, there should be a corresponding 'qualifiedAssociation' item with the same agent and the relevant details of the association.",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.run.xsd#RunType/@run_center",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Resolve the performing center to an organisation."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/@analysis_center",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Resolve the performing center to an organisation."
+                }
+            ],
             "allOf": [
                 { "$ref": "../../common/schema.json#/$defs/wasAssociatedWith" }
             ],
@@ -344,6 +671,18 @@
         },
         "wasInformedBy": {
             "description": "Array of relationships pointing to processes (object) that informed this process (subject). This is used to track the flow of information between processes. It is the inverse of 'informs'.",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#PipelineType/PIPE_SECTION/PREV_STEP_INDEX",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "We could infer the 'informedBy' chain by resolving step indices within the pipeline and linking the executions when execution provenance is known."
+                }
+            ],
             "allOf": [
                 {
                     "$ref": "../../common/schema.json#/$defs/wasInformedBy"
@@ -386,6 +725,206 @@
                     "confidence": 0.8,
                     "mapping_date": "2026-01-28",
                     "$comment": "Process parameters can represent conditions that influence the process execution. For example, an activity (process) being influenced by a higher than normal room temperature during sample processing."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:ExperimentRequest#library_strategy",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for library_strategy and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#LibraryDescriptorType/LIBRARY_STRATEGY",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for library_strategy and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:ExperimentRequest#library_selection",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for library_selection and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#LibraryDescriptorType/LIBRARY_SELECTION",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for library_selection and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:ExperimentRequest#library_layout",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for library_layout and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#LibraryDescriptorType/LIBRARY_LAYOUT",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for library_layout and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:ExperimentRequest#library_source",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for library_source and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#LibraryDescriptorType/LIBRARY_SOURCE",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for library_source and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:ExperimentRequest#paired_nominal_length",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for paired_nominal_length and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#LibraryDescriptorType/LIBRARY_LAYOUT/PAIRED/@NOMINAL_LENGTH",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for paired_nominal_length and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:ExperimentRequest#paired_nominal_sdev",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for paired_nominal_sdev and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#LibraryDescriptorType/LIBRARY_LAYOUT/PAIRED/@NOMINAL_SDEV",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "Declare a protocol parameter for paired_nominal_sdev and reference it from the execution value. Preserve units and coded values."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#genome_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "When this process is an analysis setting, resolve genome_id against the v1 vocabulary and declare a matching protocol parameter before storing its value."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#chromosomes",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "When this process is an analysis setting, resolve chromosomes against the v1 vocabulary and declare a matching protocol parameter before storing its value."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#genome_map_platform",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.6,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "When this process is an analysis setting, resolve genome_map_platform against the v1 vocabulary and declare a matching protocol parameter before storing its value."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#platform",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.6,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "When this process is an analysis setting, resolve platform against the v1 vocabulary and declare a matching protocol parameter before storing its value."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_TYPE/SEQUENCE_VARIATION/PLATFORM",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.6,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "For a documented execution setting, declare the corresponding protocol parameter and normalize the submitted value."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_TYPE/GENOME_MAP/PLATFORM",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.6,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "For a documented execution setting, declare the corresponding protocol parameter and normalize the submitted value."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_TYPE/SEQUENCE_ASSEMBLY/PLATFORM",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.6,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "For a documented execution setting, declare the corresponding protocol parameter and normalize the submitted value."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_TYPE/TRANSCRIPTOME_ASSEMBLY/PLATFORM",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.6,
+                    "mapping_date": "2026-12-16",
+                    "$comment": "For a documented execution setting, declare the corresponding protocol parameter and normalize the submitted value."
                 }
             ],
             "uniqueItems": true,

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/DAC/schema.json",
-  "meta:version": "1.0.0-draft.3",
+  "meta:version": "1.0.0-draft.4",
   "$async": true,
   "type": "object",
   "title": "EGA Data Access Committee metadata schema",
@@ -17,7 +17,7 @@
       "match_string": "DAC",
       "author_id": ["orcid:0000-0002-7747-6256"],
       "creator_id": ["orcid:0000-0002-7747-6256"],
-      "confidence": 1.0,
+      "confidence": 0.8,
       "mapping_date": "2026-07-21"
     },
     {
@@ -31,6 +31,24 @@
       "creator_id": ["orcid:0000-0002-7747-6256"],
       "confidence": 1.0,
       "mapping_date": "2026-07-21"
+    },
+    {
+      "predicate_id": "skos:closeMatch",
+      "object_id": "egav1crg.2:DacRequest",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1.0,
+      "mapping_date": "2026-12-11"
+    },
+    {
+      "predicate_id": "skos:closeMatch",
+      "object_id": "egav1ebi:EGA.dac.xsd#DacType",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1.0,
+      "mapping_date": "2026-12-11"
     }
   ],
   "required": [
@@ -90,6 +108,26 @@
     "title": {
       "title": "DAC title",
       "description": "A human-readable name for the Data Access Committee.",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1crg.2:DacRequest#title",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1ebi:EGA.dac.xsd#DacType/TITLE",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/label"
@@ -104,6 +142,17 @@
     "description": {
       "title": "DAC description",
       "description": "A brief description of the DAC remit and data-access responsibilities.",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1crg.2:DacRequest#description",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-11"
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/description"
@@ -208,6 +257,24 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 1.0,
           "mapping_date": "2026-07-21"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.2:DacMembersRequest",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.9,
+          "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:EGA.dac.xsd#DacType/CONTACTS/CONTACT",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.9,
+          "mapping_date": "2026-12-11"
         }
       ],
       "allOf": [
@@ -515,6 +582,17 @@
           "type": "string",
           "title": "Contact telephone number",
           "description": "A telephone number for DAC enquiries in E.164 format.",
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1ebi:EGA.dac.xsd#DacType/CONTACTS/CONTACT/@telephone_number",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11"
+            }
+          ],
           "minLength": 1,
           "pattern": "^\\+[1-9][0-9]{1,14}$",
           "examples": [
@@ -676,6 +754,36 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
               "mapping_date": "2026-07-21"
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.2:DacMembersRequest#is_main",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Add main_contact if the egav1crg flag 'is_main' is true."
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1ebi:EGA.dac.xsd#DacType/CONTACTS/CONTACT/@main_contact",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Add main_contact if the egav1ebi flag 'main_contact' is true."
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.2:DacMembersRequest#is_admin",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Add administrator if the egav1crg flag 'is_admin' is true."
             }
           ],
           "uniqueItems": true,
@@ -739,6 +847,18 @@
       ],
       "properties": {
         "@id": {
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.2:DacMembersRequest#user_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Resolve the numeric ID to the member account."
+            }
+          ],
           "allOf": [
             {
               "$ref": "../../common/schema.json#/$defs/@id"
@@ -775,6 +895,15 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
               "mapping_date": "2026-07-21"
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1ebi:EGA.dac.xsd#DacType/CONTACTS/CONTACT/@name",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11"
             }
           ],
           "allOf": [
@@ -803,6 +932,15 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
               "mapping_date": "2026-07-21"
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1ebi:EGA.dac.xsd#DacType/CONTACTS/CONTACT/@email",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11"
             }
           ],
           "format": "email",
@@ -828,6 +966,15 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
               "mapping_date": "2026-07-21"
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1ebi:EGA.dac.xsd#DacType/CONTACTS/CONTACT/@organisation",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11"
             }
           ],
           "uniqueItems": true,

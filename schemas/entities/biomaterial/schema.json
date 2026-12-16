@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/biomaterial/schema.json",
-  "meta:version": "1.0.0-draft.5",
+  "meta:version": "1.0.0-draft.6",
   "$async": true,
   "type": "object",
   "title": "EGA Biomaterial metadata schema",
@@ -18,6 +18,26 @@
       "creator_id": ["orcid:0000-0002-7747-6256"],
       "mapping_date": "2026-06-24",
       "confidence": 1
+    },
+    {
+      "predicate_id": "skos:narrowMatch",
+      "object_id": "egav1crg.1:SampleRequest",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1.0,
+      "mapping_date": "2026-12-11",
+      "$comment": "During mapping, one needs to determine whether the v1 sample record describes a donor, a specimen, or both before re-constructing biomaterials."
+    },
+    {
+      "predicate_id": "skos:narrowMatch",
+      "object_id": "egav1ebi:SRA.sample.xsd#SampleType",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1.0,
+      "mapping_date": "2026-12-11",
+      "$comment": "During mapping, one needs to determine whether the v1 sample record describes a donor, a specimen, or both before re-constructing biomaterials."
     }
   ],
   "required": ["@id", "@type", "inSubmission"],
@@ -201,15 +221,13 @@
               "confidence": 1.0
             },
             {
-              "predicate_id": "skos:exactMatch",
-              "object_id": "egav1crg.1:-accession_id--samples/post#subject_id",
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.1:SampleRequest#title",
               "mapping_justification": "semapv:ManualMappingCuration",
-              "subject_match_field": "rdfs:label",
-              "object_match_field": "rdfs:label",
               "author_id": ["orcid:0000-0002-7747-6256"],
               "creator_id": ["orcid:0000-0002-7747-6256"],
-              "mapping_date": "2026-01-30",
-              "confidence": 1.0
+              "mapping_date": "2026-12-11",
+              "$comment": "Retain alias separately for resolving references when both title and alias are present."
             },
             {
               "predicate_id": "skos:closeMatch",
@@ -221,6 +239,96 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "mapping_date": "2026-03-12",
               "confidence": 1.0
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.1:SampleRequest#alias",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Retain alias separately for resolving references when both title and alias are present."
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1ebi:SRA.sample.xsd#SampleType/TITLE",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Retain alias separately for resolving references when both title and alias are present."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1ebi:SRA.common.xsd#ObjectType/@alias",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Retain alias separately for resolving references when both title and alias are present."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1crg.1:SampleRequest#subject_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 0.9,
+              "mapping_date": "2026-12-11",
+              "$comment": "Label the source organism. We could group donors within the submitter namespace by subject_id and retain distinct specimen as different biomaterials."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/subject_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 0.9,
+              "mapping_date": "2026-12-11",
+              "$comment": "Label the source organism. We could group donors within the submitter namespace by subject_id and retain distinct specimen as different biomaterials."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/donor_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 0.9,
+              "mapping_date": "2026-12-11",
+              "$comment": "Label the source organism. We could group donors within the submitter namespace by donor_id and retain distinct specimen as different biomaterials."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1crg.1:SampleRequest#cell_line",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 0.7,
+              "mapping_date": "2026-12-11",
+              "$comment": "If creating multiple biomaterials from single samples, we could use the cell-line name as the label on a biomaterial that represents the cell line itself."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1crg.1:ExperimentRequest#library_name",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 0.8,
+              "mapping_date": "2026-12-11",
+              "$comment": "If creating multiple biomaterials from single samples, we could use the library_name as the label on a biomaterial that models the library itself."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1ebi:SRA.experiment.xsd#LibraryDescriptorType/LIBRARY_NAME",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 0.8,
+              "mapping_date": "2026-12-11",
+              "$comment": "If creating multiple biomaterials from single samples, we could use the LIBRARY_NAME as the label on a biomaterial that models the library itself."
             }
           ],
           "allOf": [
@@ -232,7 +340,29 @@
         },
 
         "description": {
-          "$ref": "../../common/schema.json#/$defs/description"
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:exactMatch",
+              "object_id": "egav1crg.1:SampleRequest#description",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11"
+            },
+            {
+              "predicate_id": "skos:exactMatch",
+              "object_id": "egav1ebi:SRA.sample.xsd#SampleType/DESCRIPTION",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11"
+            }
+          ],
+          "allOf": [
+            { "$ref": "../../common/schema.json#/$defs/description" }
+          ]
         },
 
         "sex": {
@@ -293,6 +423,36 @@
                   "mapping_date": "2025-04-11",
                   "confidence": 0.75,
                   "$comment": "GDI Harmonised Minimal Data Model v1.0 has not been submitted publicly yet. Hence the lack of a proper URI for the object."
+                },
+                {
+                  "predicate_id": "skos:closeMatch",
+                  "object_id": "egav1crg.1:SampleRequest#biological_sex",
+                  "mapping_justification": "semapv:ManualMappingCuration",
+                  "author_id": ["orcid:0000-0002-7747-6256"],
+                  "creator_id": ["orcid:0000-0002-7747-6256"],
+                  "confidence": 1.0,
+                  "mapping_date": "2026-12-11",
+                  "$comment": "On the source organism biomaterial, normalize the reported sex to an allowed EGA v2+ phenotypicalSex term. The EGA checklist defines gender as sex."
+                },
+                {
+                  "predicate_id": "skos:closeMatch",
+                  "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/sex",
+                  "mapping_justification": "semapv:ManualMappingCuration",
+                  "author_id": ["orcid:0000-0002-7747-6256"],
+                  "creator_id": ["orcid:0000-0002-7747-6256"],
+                  "confidence": 1.0,
+                  "mapping_date": "2026-12-11",
+                  "$comment": "On the source organism biomaterial, normalize the reported sex to an allowed EGA v2+ phenotypicalSex term. The EGA checklist defines gender as sex."
+                },
+                {
+                  "predicate_id": "skos:closeMatch",
+                  "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/gender",
+                  "mapping_justification": "semapv:ManualMappingCuration",
+                  "author_id": ["orcid:0000-0002-7747-6256"],
+                  "creator_id": ["orcid:0000-0002-7747-6256"],
+                  "confidence": 1.0,
+                  "mapping_date": "2026-12-11",
+                  "$comment": "On the source organism biomaterial, normalize the reported sex to an allowed EGA v2+ phenotypicalSex term. The EGA checklist defines gender as sex."
                 }
               ],
               "allOf": [
@@ -771,6 +931,28 @@
           "type": "array",
           "title": "Phenotypic features",
           "description": "List of phenotypicFeature(s) (and their associated metadata) that characterize the biomaterial.",
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1crg.1:SampleRequest#phenotype",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1,
+              "mapping_date": "2026-12-11",
+              "$comment": "Normalize a reported feature to a term. Note that in v2, disease diagnoses require separate interpretation and evidence, whereas in v1 they were mixed."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/phenotype",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1,
+              "mapping_date": "2026-12-11",
+              "$comment": "Normalize a reported feature to a term. Note that in v2, disease diagnoses require separate interpretation and evidence, whereas in v1 they were mixed."
+            }
+          ],
           "uniqueItems": true,
           "minItems": 1,
           "items": {
@@ -792,6 +974,28 @@
           "type": "array",
           "title": "Diagnoses",
           "description": "List of diagnoses (and their associated metadata) attributed to the Biomaterial. The scope of the diagnosis is set by the biomaterial category in '@type'. For example, if typed as an 'organism', diagnoses are Clinical Diagnoses; if typed as an 'organism part', then they are Pathological Diagnoses.",
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1crg.1:SampleRequest#phenotype",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1,
+              "mapping_date": "2026-12-11",
+              "$comment": "Normalize a reported phenotype to a disease term. Note that in v2, disease diagnoses require separate interpretation and evidence, whereas in v1 they were mixed."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/phenotype",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1,
+              "mapping_date": "2026-12-11",
+              "$comment": "Normalize a reported phenotype to a disease term. Note that in v2, disease diagnoses require separate interpretation and evidence, whereas in v1 they were mixed."
+            }
+          ],
           "uniqueItems": true,
           "minItems": 1,
           "items": {
@@ -947,6 +1151,18 @@
           "properties": {
             "id": {
               "title": "Ontology constraints for this specific term id",
+              "meta:sssomMappings": [
+                {
+                  "predicate_id": "skos:closeMatch",
+                  "object_id": "egav1ebi:SRA.sample.xsd#SampleType/SAMPLE_NAME/TAXON_ID",
+                  "mapping_justification": "semapv:ManualMappingCuration",
+                  "author_id": ["orcid:0000-0002-7747-6256"],
+                  "creator_id": ["orcid:0000-0002-7747-6256"],
+                  "confidence": 1.0,
+                  "mapping_date": "2026-12-11",
+                  "$comment": "Prefix the taxonomy number with NCBITaxon:."
+                }
+              ],
               "graphRestriction": {
                 "ontologies": ["obo:efo"],
                 "allChildrenOf": ["COB:0000022"],
@@ -957,6 +1173,27 @@
             "label": {
               "type": "string",
               "title": "Ontology constraints for this specific term label",
+              "meta:sssomMappings": [
+                {
+                  "predicate_id": "skos:closeMatch",
+                  "object_id": "egav1ebi:SRA.sample.xsd#SampleType/SAMPLE_NAME/SCIENTIFIC_NAME",
+                  "mapping_justification": "semapv:ManualMappingCuration",
+                  "author_id": ["orcid:0000-0002-7747-6256"],
+                  "creator_id": ["orcid:0000-0002-7747-6256"],
+                  "confidence": 1.0,
+                  "mapping_date": "2026-12-11"
+                },
+                {
+                  "predicate_id": "skos:relatedMatch",
+                  "object_id": "egav1ebi:SRA.sample.xsd#SampleType/SAMPLE_NAME/COMMON_NAME",
+                  "mapping_justification": "semapv:ManualMappingCuration",
+                  "author_id": ["orcid:0000-0002-7747-6256"],
+                  "creator_id": ["orcid:0000-0002-7747-6256"],
+                  "confidence": 0.85,
+                  "mapping_date": "2026-12-11",
+                  "$comment": "Resolve the taxon using TAXON_ID. Retain a common name only when appropriate for the term label."
+                }
+              ],
               "graphRestriction": {
                 "ontologies": [ "obo:efo" ],
                 "allChildrenOf": [ "COB:0000022" ],
@@ -1016,6 +1253,26 @@
               "mapping_date": "2025-05-02",
               "confidence": 0.9,
               "$comment": "GDI Harmonised Minimal Data Model v1.0 has not been submitted publicly yet. Hence the lack of a proper URI for the object."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1crg.1:SampleRequest#organism_part",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1,
+              "mapping_date": "2026-12-11",
+              "$comment": "To be used when the 'organism_part' value identifies the anatomical or biological 'source' of a specimen. Mixed pathology or cell-line labels require interpretation (e.g., maybe the submitters referred to organism_part as in what part of the body was affected)."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/sample_type",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1,
+              "mapping_date": "2026-12-11",
+              "$comment": "To be used when the 'sample_type' value identifies the anatomical or biological 'source' of a specimen. Mixed pathology or cell-line labels require interpretation (e.g., maybe the submitters referred to sample_type as in what part of the body was affected)."
             }
           ],
           "allOf": [
@@ -1260,11 +1517,56 @@
         },
         
         "sameAs": {
-          "$ref": "../../common/schema.json#/$defs/sameAs"
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1crg.1:SampleRequest#biosample_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11"
+            }
+          ],
+          "allOf": [
+            { "$ref": "../../common/schema.json#/$defs/sameAs" }
+          ]
         },
         
         "wasDerivedFrom": {
           "title": "Was derived from",
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "egav1crg.1:SampleRequest#subject_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Resolve the submitter-scoped donor and link a distinct derived specimen to its source biomaterial."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/subject_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Resolve the submitter-scoped donor and link a distinct derived specimen to its source biomaterial."
+            },
+            {
+              "predicate_id": "skos:relatedMatch",
+              "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/donor_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-11",
+              "$comment": "Resolve the submitter-scoped donor and link a distinct derived specimen to its source biomaterial."
+            }
+          ],
           "allOf": [
             { "$ref": "../../common/schema.json#/$defs/wasDerivedFrom" },
             {

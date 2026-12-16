@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/common/schema.json",
-    "meta:version": "1.0.0-draft.5",
+    "meta:version": "1.0.0-draft.6",
     "$async": true,
     "type": "object",
     "title": "EGA common metadata definitions",
@@ -709,6 +709,18 @@
                 "primarySite": {
                     "title": "Primary site",
                     "description": "Primary (affected) anatomical site of the disease.",
+                    "meta:sssomMappings": [
+                        {
+                            "predicate_id": "skos:relatedMatch",
+                            "object_id": "https://www.ebi.ac.uk/ena/browser/api/xml/ERC000026#field/disease_site",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 0.7,
+                            "mapping_date": "2026-12-11",
+                            "$comment": "Use the affected organ only when confirmed as the primary disease site for the diagnosis."
+                        }
+                    ],
                     "allOf": [
                         {
                             "$ref": "../common/schema.json#/$defs/anatomicalEntity"
@@ -2201,6 +2213,24 @@
                             "creator_id": ["orcid:0000-0002-7747-6256"],
                             "mapping_date": "2026-06-24",
                             "confidence": 1.0
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1ebi:SRA.run.xsd#RunType/DATA_BLOCK/FILES/FILE/@checksum_method",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1,
+                            "mapping_date": "2026-12-11"
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisFileType/@checksum_method",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1,
+                            "mapping_date": "2026-12-11"
                         }
                     ],
                     "minLength": 1,
@@ -2215,6 +2245,44 @@
                     "type": "string",
                     "title": "Checksum value",
                     "description": "Computed checksum value.",
+                    "meta:sssomMappings": [
+                        {
+                            "predicate_id": "skos:narrowMatch",
+                            "object_id": "egav1ebi:SRA.run.xsd#RunType/DATA_BLOCK/FILES/FILE/@checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 0.9,
+                            "mapping_date": "2026-12-11"
+                        },
+                        {
+                            "predicate_id": "skos:narrowMatch",
+                            "object_id": "egav1ebi:SRA.run.xsd#RunType/DATA_BLOCK/FILES/FILE/@unencrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 0.9,
+                            "mapping_date": "2026-12-11"
+                        },
+                        {
+                            "predicate_id": "skos:narrowMatch",
+                            "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisFileType/@checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 0.9,
+                            "mapping_date": "2026-12-11"
+                        },
+                        {
+                            "predicate_id": "skos:narrowMatch",
+                            "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisFileType/@unencrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 0.9,
+                            "mapping_date": "2026-12-11"
+                        }
+                    ],
                     "minLength": 1,
                     "pattern": "^[A-Fa-f0-9]+$",
                     "examples": [
@@ -2226,6 +2294,28 @@
                     "type": "string",
                     "title": "Checksum target representation",
                     "description": "The byte-level representation of the datafile to which the checksum applies.",
+                    "meta:sssomMappings": [
+                        {
+                            "predicate_id": "skos:relatedMatch",
+                            "object_id": "egav1ebi:SRA.run.xsd#RunType/DATA_BLOCK/FILES/FILE/@unencrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1,
+                            "mapping_date": "2026-12-11",
+                            "$comment": "For the checksum record constructed from this attribute set appliesTo to unencrypted."
+                        },
+                        {
+                            "predicate_id": "skos:relatedMatch",
+                            "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisFileType/@unencrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1,
+                            "mapping_date": "2026-12-11",
+                            "$comment": "For the checksum record constructed from this attribute set appliesTo to unencrypted."
+                        }
+                    ],
                     "minLength": 1,
                     "enum": [
                         "unencrypted",
@@ -2239,7 +2329,8 @@
                         "compressed": "Checksum computed on the compressed byte stream.",
                         "packaged": "Checksum computed on an archive or package byte stream, such as a tar file."
                     },
-                    "examples": ["unencrypted"]
+                    "examples": ["unencrypted"],
+                    "$comment": "In EGA v1, the bare 'checksum' was what we explicitly define here as 'unencrypted', but we cannot match unequivocally whether the checksum was for the compressed/packaged format or not. #! TODO: consider as well whether we want to have information on whether the checksum was for a file that was not only encrypted, but also compressed, or viceversa?"
                 }
             },
             "examples": [
@@ -3438,6 +3529,37 @@
             "properties": {
                 "id": {
                     "title": "Ontology constraints for this specific id",
+                    "meta:sssomMappings": [
+                        {
+                            "predicate_id": "skos:exctMatch",
+                            "object_id": "egav1crg.2:DUCType#duc",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 0.9,
+                            "mapping_date": "2026-12-11"
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1ebi:EGA.policy.xsd#DataUseType/@code",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-11",
+                            "$comment": "Since 'code' is a string in EGAv1EBI and it also may encompass other ontologies besides DUO, it may need some curation."
+                        },
+                        {
+                            "predicate_id": "skos:relatedMatch",
+                            "object_id": "egav1ebi:EGA.policy.xsd#DataUseType/@ontology",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 0.9,
+                            "mapping_date": "2026-12-11",
+                            "$comment": "Combine the ontology abbreviation (e.g., DUO) with the local code to validate the term."
+                        }
+                    ],
                     "graphRestriction":  {
                         "ontologies" : ["obo:duo"],
                         "allChildrenOf": ["DUO:0000001"],
@@ -3542,6 +3664,28 @@
                 "modifiers": {
                     "type": "array",
                     "title": "Data use modifiers",
+                    "meta:sssomMappings": [
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1crg.2:DUCType#modifiers",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-11",
+                            "$comment": "Since these modifiers in egav1crg are plain strings, it will need some curation."
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1ebi:EGA.policy.xsd#DataUseType/MODIFIER",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 0.9,
+                            "mapping_date": "2026-12-11",
+                            "$comment": "Resolve each modifier identifier (XRefType) to the corresponding term."
+                        }
+                    ],
                     "uniqueItems": true,
                     "minItems": 1,
                     "items": {
@@ -3559,6 +3703,17 @@
                 "version": {
                     "title": "DUO version",
                     "description": "Version of the data use condition.",
+                    "meta:sssomMappings": [
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1ebi:EGA.policy.xsd#DataUseType/@version",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1,
+                            "mapping_date": "2026-12-11"
+                        }
+                    ],
                     "allOf": [{"$ref": "../common/schema.json#/$defs/version"}]
                 }
             },
@@ -3584,7 +3739,7 @@
         "assayByInstrument": {
             "title": "Assay by instrument",
             "description": "An assay defined by the instrument used to perform it.",
-            "meta:SSSOMappings": [
+            "meta:sssomMappings": [
                 {
                     "predicate_id": "skos:exactMatch",
                     "object_id": "EFO:0002773",
@@ -4052,7 +4207,7 @@
                     "confidence": 1.0
                 },
                 {
-                    "predicate_id": "skos:closeMatch",
+                    "predicate_id": "skos:relatedMatch",
                     "object_id": "egav1ebi:SRA.common.xsd#ObjectType/@alias",
                     "mapping_justification": "semapv:ManualMappingCuration",
                     "subject_match_field": "rdfs:comment",
@@ -4060,7 +4215,7 @@
                     "author_id": ["orcid:0000-0002-7747-6256"],
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "mapping_date": "2026-03-12",
-                    "confidence": 1.0
+                    "confidence": 0.8
                 },
                 {
                     "predicate_id": "skos:closeMatch",
