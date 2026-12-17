@@ -231,17 +231,6 @@
             },
             {
               "predicate_id": "skos:closeMatch",
-              "object_id": "egav1ebi:SRA.sample.xsd#SAMPLE_ATTRIBUTES/TAG/subject_id",
-              "mapping_justification": "semapv:ManualMappingCuration",
-              "subject_match_field": "rdfs:label",
-              "object_match_field": "rdfs:label",
-              "author_id": ["orcid:0000-0002-7747-6256"],
-              "creator_id": ["orcid:0000-0002-7747-6256"],
-              "mapping_date": "2026-03-12",
-              "confidence": 1.0
-            },
-            {
-              "predicate_id": "skos:closeMatch",
               "object_id": "egav1crg.1:SampleRequest#alias",
               "mapping_justification": "semapv:ManualMappingCuration",
               "author_id": ["orcid:0000-0002-7747-6256"],
@@ -432,7 +421,7 @@
                   "creator_id": ["orcid:0000-0002-7747-6256"],
                   "confidence": 1.0,
                   "mapping_date": "2026-12-11",
-                  "$comment": "On the source organism biomaterial, normalize the reported sex to an allowed EGA v2+ phenotypicalSex term. The EGA checklist defines gender as sex."
+                  "$comment": "On the source organism biomaterial, normalize the reported sex to an allowed EGA v2+ phenotypicSex term. The EGA checklist defines gender as sex."
                 },
                 {
                   "predicate_id": "skos:closeMatch",
@@ -442,7 +431,7 @@
                   "creator_id": ["orcid:0000-0002-7747-6256"],
                   "confidence": 1.0,
                   "mapping_date": "2026-12-11",
-                  "$comment": "On the source organism biomaterial, normalize the reported sex to an allowed EGA v2+ phenotypicalSex term. The EGA checklist defines gender as sex."
+                  "$comment": "On the source organism biomaterial, normalize the reported sex to an allowed EGA v2+ phenotypicSex term. The EGA checklist defines gender as sex."
                 },
                 {
                   "predicate_id": "skos:closeMatch",
@@ -452,7 +441,7 @@
                   "creator_id": ["orcid:0000-0002-7747-6256"],
                   "confidence": 1.0,
                   "mapping_date": "2026-12-11",
-                  "$comment": "On the source organism biomaterial, normalize the reported sex to an allowed EGA v2+ phenotypicalSex term. The EGA checklist defines gender as sex."
+                  "$comment": "On the source organism biomaterial, normalize the reported sex to an allowed EGA v2+ phenotypicSex term. The EGA checklist defines gender as sex."
                 }
               ],
               "allOf": [

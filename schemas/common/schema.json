@@ -2330,7 +2330,7 @@
                         "packaged": "Checksum computed on an archive or package byte stream, such as a tar file."
                     },
                     "examples": ["unencrypted"],
-                    "$comment": "In EGA v1, the bare 'checksum' was what we explicitly define here as 'unencrypted', but we cannot match unequivocally whether the checksum was for the compressed/packaged format or not. #! TODO: consider as well whether we want to have information on whether the checksum was for a file that was not only encrypted, but also compressed, or viceversa?"
+                    "$comment": "In EGA v1, 'unencrypted_checksum' explicitly identifies the unencrypted file. And the 'checksum' referred to the encrypted (yet uncompressed) file. We need to verify the file representation (e.g., compressed/packaged) before assigning 'appliesTo' for a bare 'checksum'. #! TODO: consider as well whether we want to have information on whether the checksum was for a file that was not only encrypted, but also compressed, or viceversa?"
                 }
             },
             "examples": [
@@ -3531,7 +3531,7 @@
                     "title": "Ontology constraints for this specific id",
                     "meta:sssomMappings": [
                         {
-                            "predicate_id": "skos:exctMatch",
+                            "predicate_id": "skos:exactMatch",
                             "object_id": "egav1crg.2:DUCType#duc",
                             "mapping_justification": "semapv:ManualMappingCuration",
                             "author_id": ["orcid:0000-0002-7747-6256"],

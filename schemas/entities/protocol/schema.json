@@ -108,17 +108,6 @@
             "meta:sssomMappings": [
               {
                 "predicate_id": "skos:closeMatch",
-                "object_id": "egav1crg.1:AnalysisRequest#program",
-                "mapping_justification": "semapv:ManualMappingCuration",
-                "author_id": ["orcid:0000-0002-7747-6256"],
-                "creator_id": ["orcid:0000-0002-7747-6256"],
-                "confidence": 1.0,
-                "mapping_date": "2026-12-11",
-                "$comment": "Identify the software application on the computational protocol and retain its version when supplied.",
-                "subject_id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/standards/json-schema/bioschemas/ComputationalWorkflow_v1.1-DRAFT.json#/properties/softwareRequirements"
-              },
-              {
-                "predicate_id": "skos:closeMatch",
                 "object_id": "egav1ebi:SRA.common.xsd#PipelineType/PIPE_SECTION/PROGRAM",
                 "mapping_justification": "semapv:ManualMappingCuration",
                 "author_id": ["orcid:0000-0002-7747-6256"],

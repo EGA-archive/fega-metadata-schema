@@ -712,7 +712,7 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 0.9,
                     "mapping_date": "2026-12-11",
-                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the experiment). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the experiment's protocol collection). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
                 },
                 {
                     "predicate_id": "skos:relatedMatch",
@@ -722,7 +722,7 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 0.9,
                     "mapping_date": "2026-12-11",
-                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the experiment). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the experiment's protocol collection). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
                 },
                 {
                     "predicate_id": "skos:relatedMatch",
@@ -732,7 +732,7 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 0.9,
                     "mapping_date": "2026-12-11",
-                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the experiment). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the experiment's protocol collection). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
                 },
                 {
                     "predicate_id": "skos:relatedMatch",
@@ -742,7 +742,7 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 0.9,
                     "mapping_date": "2026-12-11",
-                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the analysis). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the analysis's protocol collection). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
                 },
                 {
                     "predicate_id": "skos:relatedMatch",
@@ -752,7 +752,7 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 0.9,
                     "mapping_date": "2026-12-11",
-                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the analysis). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the analysis's protocol collection). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
                 },
                 {
                     "predicate_id": "skos:relatedMatch",
@@ -762,7 +762,7 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 0.9,
                     "mapping_date": "2026-12-11",
-                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the analysis). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
+                    "$comment": "It's an inverted relationship (i.e., in this schema, the study points to the analysis's protocol collection). Invert the submitted study reference after resolving the protocol collection for the experiment or analysis."
                 }
             ],
             "allOf": [

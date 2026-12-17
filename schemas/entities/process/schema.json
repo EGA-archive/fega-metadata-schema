@@ -221,15 +221,6 @@
                 },
                 {
                     "predicate_id": "skos:closeMatch",
-                    "object_id": "egav1crg.1:AnalysisRequest#genome_map_description",
-                    "mapping_justification": "semapv:ManualMappingCuration",
-                    "author_id": ["orcid:0000-0002-7747-6256"],
-                    "creator_id": ["orcid:0000-0002-7747-6256"],
-                    "confidence": 1.0,
-                    "mapping_date": "2026-12-16"
-                },
-                {
-                    "predicate_id": "skos:closeMatch",
                     "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_TYPE/GENOME_MAP/DESCRIPTION",
                     "mapping_justification": "semapv:ManualMappingCuration",
                     "author_id": ["orcid:0000-0002-7747-6256"],
@@ -680,7 +671,7 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 0.9,
                     "mapping_date": "2026-12-16",
-                    "$comment": "We could infer the 'informedBy' chain by resolving step indices within the pipeline and linking the executions when execution provenance is known."
+                    "$comment": "We could infer the 'wasInformedBy' chain by resolving step indices within the pipeline and linking the executions when execution provenance is known."
                 }
             ],
             "allOf": [
@@ -865,16 +856,6 @@
                     "confidence": 0.8,
                     "mapping_date": "2026-12-16",
                     "$comment": "When this process is an analysis setting, resolve chromosomes against the v1 vocabulary and declare a matching protocol parameter before storing its value."
-                },
-                {
-                    "predicate_id": "skos:narrowMatch",
-                    "object_id": "egav1crg.1:AnalysisRequest#genome_map_platform",
-                    "mapping_justification": "semapv:ManualMappingCuration",
-                    "author_id": ["orcid:0000-0002-7747-6256"],
-                    "creator_id": ["orcid:0000-0002-7747-6256"],
-                    "confidence": 0.6,
-                    "mapping_date": "2026-12-16",
-                    "$comment": "When this process is an analysis setting, resolve genome_map_platform against the v1 vocabulary and declare a matching protocol parameter before storing its value."
                 },
                 {
                     "predicate_id": "skos:narrowMatch",

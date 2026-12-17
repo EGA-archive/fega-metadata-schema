@@ -32,7 +32,7 @@
     },
     {
       "predicate_id": "skos:relatedMatch",
-      "object_id": "dcat:dataset",
+      "object_id": "dcat:Dataset",
       "mapping_justification": "semapv:ManualMappingCuration",
       "subject_match_field": "rdfs:comment",
       "object_match_field": "rdfs:comment",
