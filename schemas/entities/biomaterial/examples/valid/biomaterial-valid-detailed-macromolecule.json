@@ -11,6 +11,7 @@
       "EFO:0004446"
     ],
     "label": "RNA-001",
+    "title": "RNA-001",
     "molecularType": {
       "id": "CHEBI:33697",
       "label": "ribonucleic acid"

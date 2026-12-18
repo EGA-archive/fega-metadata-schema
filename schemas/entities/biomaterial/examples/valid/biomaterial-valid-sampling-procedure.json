@@ -6,7 +6,8 @@
     "@context": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/biomaterial/schema.json",
     "@id": "ega:EGAN00000000002",
     "@type": ["ega:biomaterial", "prov:Entity", "EFO:0000635"],
-    "label": "Forearm skin biopsy",
+    "label": "BIO-0042",
+    "title": "Forearm skin biopsy",
     "samplingProcedure": {
       "procedureCode": { "id": "NCIT:C28743", "label": "Punch Biopsy" },
       "bodySite": { "id": "UBERON:0003403", "label": "skin of forearm" },

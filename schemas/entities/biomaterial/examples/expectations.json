@@ -5,6 +5,9 @@
   "biomaterial-invalid-attribute-missing-label.json": [
     "/additionalAttributes/0/label"
   ],
+  "biomaterial-invalid-empty-title.json": [
+    "/title"
+  ],
   "biomaterial-invalid-nonhuman-interventions.json": [
     "/taxonomy/id"
   ],

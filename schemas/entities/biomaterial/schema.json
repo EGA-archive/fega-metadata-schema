@@ -186,6 +186,8 @@
         },
 
         "label": {
+          "title": "Biomaterial label",
+          "description": "Local name of the Biomaterial. For a specimen, use the sample alias when available. For a source organism, this can be the pseudonymous subject identifier.",
           "meta:sssomMappings": [
             {
               "predicate_id": "skos:narrowMatch",
@@ -222,42 +224,23 @@
             },
             {
               "predicate_id": "skos:closeMatch",
-              "object_id": "egav1crg.1:SampleRequest#title",
-              "mapping_justification": "semapv:ManualMappingCuration",
-              "author_id": ["orcid:0000-0002-7747-6256"],
-              "creator_id": ["orcid:0000-0002-7747-6256"],
-              "mapping_date": "2026-12-11",
-              "$comment": "Retain alias separately for resolving references when both title and alias are present."
-            },
-            {
-              "predicate_id": "skos:closeMatch",
               "object_id": "egav1crg.1:SampleRequest#alias",
               "mapping_justification": "semapv:ManualMappingCuration",
               "author_id": ["orcid:0000-0002-7747-6256"],
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
-              "mapping_date": "2026-12-11",
-              "$comment": "Retain alias separately for resolving references when both title and alias are present."
+              "mapping_date": "2026-12-18",
+              "$comment": "Keep the sample alias as the label on the Biomaterial representing the sample. Resolve references by record ID."
             },
             {
               "predicate_id": "skos:closeMatch",
-              "object_id": "egav1ebi:SRA.sample.xsd#SampleType/TITLE",
-              "mapping_justification": "semapv:ManualMappingCuration",
-              "author_id": ["orcid:0000-0002-7747-6256"],
-              "creator_id": ["orcid:0000-0002-7747-6256"],
-              "confidence": 1.0,
-              "mapping_date": "2026-12-11",
-              "$comment": "Retain alias separately for resolving references when both title and alias are present."
-            },
-            {
-              "predicate_id": "skos:relatedMatch",
               "object_id": "egav1ebi:SRA.common.xsd#ObjectType/@alias",
               "mapping_justification": "semapv:ManualMappingCuration",
               "author_id": ["orcid:0000-0002-7747-6256"],
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
-              "mapping_date": "2026-12-11",
-              "$comment": "Retain alias separately for resolving references when both title and alias are present."
+              "mapping_date": "2026-12-18",
+              "$comment": "Keep the sample alias as the label on the Biomaterial representing the sample. Resolve references by record ID."
             },
             {
               "predicate_id": "skos:relatedMatch",
@@ -266,8 +249,8 @@
               "author_id": ["orcid:0000-0002-7747-6256"],
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 0.9,
-              "mapping_date": "2026-12-11",
-              "$comment": "Label the source organism. We could group donors within the submitter namespace by subject_id and retain distinct specimen as different biomaterials."
+              "mapping_date": "2026-12-18",
+              "$comment": "Use the subject_id as the label of the source organism. Group specimens only after confirming donor identity within the original scope. Link each specimen to the organism by @id using wasDerivedFrom."
             },
             {
               "predicate_id": "skos:relatedMatch",
@@ -276,8 +259,8 @@
               "author_id": ["orcid:0000-0002-7747-6256"],
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 0.9,
-              "mapping_date": "2026-12-11",
-              "$comment": "Label the source organism. We could group donors within the submitter namespace by subject_id and retain distinct specimen as different biomaterials."
+              "mapping_date": "2026-12-18",
+              "$comment": "Use the subject_id as the label of the source organism. Group specimens only after confirming donor identity within the original scope. Link each specimen to the organism by @id using wasDerivedFrom."
             },
             {
               "predicate_id": "skos:relatedMatch",
@@ -286,8 +269,8 @@
               "author_id": ["orcid:0000-0002-7747-6256"],
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 0.9,
-              "mapping_date": "2026-12-11",
-              "$comment": "Label the source organism. We could group donors within the submitter namespace by donor_id and retain distinct specimen as different biomaterials."
+              "mapping_date": "2026-12-18",
+              "$comment": "Use the donor_id as the label of the source organism. Group specimens only after confirming donor identity within the original scope. Link each specimen to the organism by @id using wasDerivedFrom."
             },
             {
               "predicate_id": "skos:relatedMatch",
@@ -326,6 +309,37 @@
             }
           ],
           "examples": ["subject-001", "SAMPLE1234", "ND-ABCD", "cancer-04-batch-6"]
+        },
+
+        "title": {
+          "title": "Biomaterial title",
+          "description": "Optional display title supplied for the Biomaterial. It can coincide with the label or describe the sample in more detail.",
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:exactMatch",
+              "object_id": "egav1crg.1:SampleRequest#title",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-18",
+              "$comment": "When migrating v1 records, preserve the supplied title on the Biomaterial representing the sample, even when it matches the alias. Omit title if absent."
+            },
+            {
+              "predicate_id": "skos:exactMatch",
+              "object_id": "egav1ebi:SRA.sample.xsd#SampleType/TITLE",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-18",
+              "$comment": "When migrating v1 records, preserve the supplied title on the Biomaterial representing the sample, even when it matches the alias. Omit title if absent."
+            }
+          ],
+          "allOf": [
+            { "$ref": "../../common/schema.json#/$defs/label" }
+          ],
+          "examples": ["Forearm skin biopsy at baseline", "RNA-001"]
         },
 
         "description": {

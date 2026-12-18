@@ -4,6 +4,7 @@
     {
       "entityDoc": "entities:biomaterial/schema.json#",
       "properties": "@nest",
+      "title": "dct:title",
       "additionalAttributes": {
         "@id": "schema:additionalProperty",
         "@container": "@set"
