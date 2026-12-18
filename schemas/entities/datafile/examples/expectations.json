@@ -1,4 +1,7 @@
 {
+  "datafile-invalid-attribute-invalid-value.json": [
+    "/additionalAttributes/0/value"
+  ],
   "datafile-invalid-missing-inSubmission.json": [
     "/inSubmission"
   ],

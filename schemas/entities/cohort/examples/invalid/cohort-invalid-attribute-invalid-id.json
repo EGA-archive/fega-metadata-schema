@@ -1,0 +1,23 @@
+{
+  "schema": {
+    "$ref": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/cohort/schema.json"
+  },
+  "data": {
+    "@context": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/cohort/schema.json",
+    "@id": "ega:EGAH00000000001",
+    "@type": "ega:cohort",
+    "id": "ega:EGAH00000000001",
+    "name": "Barcelona adult genomics cohort",
+    "additionalAttributes": [
+      {
+        "label": "recruitment wave",
+        "id": "no prefix"
+      }
+    ],
+    "cohortType": "study-defined",
+    "inSubmission": {
+      "@id": "ega:EGA00000000001",
+      "@type": "ega:submission"
+    }
+  }
+}

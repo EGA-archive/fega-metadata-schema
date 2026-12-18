@@ -1,4 +1,7 @@
 {
+  "protocolCollection-invalid-attributes-duplicate.json": [
+    "/additionalAttributes"
+  ],
   "protocolCollection-invalid-cardinality-duplicate-hadMember.json": [
     "/hadMember"
   ],

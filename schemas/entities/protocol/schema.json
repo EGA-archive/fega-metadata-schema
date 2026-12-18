@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/protocol/schema.json",
-  "meta:version": "1.0.0-draft.5",
+  "meta:version": "1.0.0-draft.6",
   "$async": true,
   "type": "object",
   "title": "EGA protocol metadata schema",
@@ -43,6 +43,13 @@
   ],
   "required": ["@id", "inSubmission"],
   "allOf": [
+    {
+      "title": "Parameter requirement for additional attributes",
+      "description": "Declare protocol parameters in parameterSpecifications when supplying additional attributes.",
+      "if": { "required": ["additionalAttributes"] },
+      "then": { "required": ["parameterSpecifications"] },
+      "$comment": "This is intended to avoid (partly at least) the case where information pertaining the parameters is given as an additional attribute instead of a parameter."
+    },
     {
       "title": "Base constraints for JSON-LD",
       "$ref": "../../../standards/json-schema/json-ld.org/FEGA.jsonld-schema.json"
@@ -545,6 +552,8 @@
         ]
       ]
     },
+
+    "additionalAttributes": { "$ref": "../../common/schema.json#/$defs/additionalAttributes" },
 
     "version": {
       "meta:sssomMappings": [

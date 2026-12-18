@@ -4,6 +4,10 @@
     {
       "entityDoc": "entities:biomaterial/schema.json#",
       "properties": "@nest",
+      "additionalAttributes": {
+        "@id": "schema:additionalProperty",
+        "@container": "@set"
+      },
       "sex": {
         "@id": "entityDoc:sex",
         "@context": {

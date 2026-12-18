@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/protocolCollection/schema.json",
-  "meta:version": "1.0.0-draft.4",
+  "meta:version": "1.0.0-draft.5",
   "$async": true,
   "type": "object",
   "title": "EGA protocol collection metadata schema",
@@ -158,6 +158,52 @@
         "Composite plan covering library preparation and computational whole-genome sequencing analysis."
       ]
     },
+    "additionalAttributes": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:ExperimentRequest#extra_attributes",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "mapping_date": "2026-12-18",
+          "confidence": 1.0
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:SRA.experiment.xsd#ExperimentType/EXPERIMENT_ATTRIBUTES",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "mapping_date": "2026-12-18",
+          "confidence": 1.0
+        },
+        {
+          "predicate_id": "skos:relatedMatch",
+          "object_id": "egav1crg.1:AnalysisRequest#extra_attributes",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "mapping_date": "2026-12-18",
+          "confidence": 1.0,
+          "$comment": "Use only attributes describing the analysis plan as a whole. Keep execution-specific attributes on the Process."
+        },
+        {
+          "predicate_id": "skos:relatedMatch",
+          "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_ATTRIBUTES",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "mapping_date": "2026-12-18",
+          "confidence": 1.0,
+          "$comment": "Use only attributes describing the analysis plan as a whole. Keep execution-specific attributes on the Process."
+        }
+      ],
+      "allOf": [
+        { "$ref": "../../common/schema.json#/$defs/additionalAttributes" }
+      ]
+    },
+
     "version": {
       "allOf": [
         {

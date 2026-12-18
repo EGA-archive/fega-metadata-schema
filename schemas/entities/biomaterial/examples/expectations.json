@@ -1,4 +1,10 @@
 {
+  "biomaterial-invalid-attribute-extra-property.json": [
+    "/additionalAttributes/0/comment"
+  ],
+  "biomaterial-invalid-attribute-missing-label.json": [
+    "/additionalAttributes/0/label"
+  ],
   "biomaterial-invalid-nonhuman-interventions.json": [
     "/taxonomy/id"
   ],

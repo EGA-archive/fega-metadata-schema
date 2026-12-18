@@ -26,6 +26,13 @@
         "@id": "ega:EGAT00000000004",
         "@type": ["ega:protocol", "prov:Plan", "bioschemastypes:LabProtocol"],
         "name": "Minimal DNA extraction protocol",
+        "parameterSpecifications": [
+          {
+            "@id": "ega:EGAT00000000004#rnase-treatment",
+            "@type": ["bioschemastypes:FormalParameter", "p-plan:Variable"],
+            "label": "RNase treatment"
+          }
+        ],
         "intendedUse": "Extract DNA from an organism Biomaterial.",
         "bioSample": {
           "name": "Human blood",

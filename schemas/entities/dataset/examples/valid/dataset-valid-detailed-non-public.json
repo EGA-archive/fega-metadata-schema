@@ -16,6 +16,12 @@
       "SGCVRA"
     ],
     "description": "Synthetic metadata record for a non-public human genomics dataset discoverable through a Health Data Access Body.",
+    "additionalAttributes": [
+      {
+        "label": "data freeze",
+        "value": "2025-Q4"
+      }
+    ],
     "documentation": [
       "https://example.org/dataset/docs/EGAD00000000001",
       "https://example.org/dataset/faq/EGAD00000000001"

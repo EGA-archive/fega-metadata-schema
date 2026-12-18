@@ -9,6 +9,12 @@
     "name": "GCAT Genomes for Life",
     "id": "ega:EGAH00000000001",
     "description": "Longitudinal population cohort integrating clinical history, genotyping, and survey data for adult participants in Catalonia.",
+    "additionalAttributes": [
+      {
+        "label": "recruitment wave",
+        "value": "Wave 2"
+      }
+    ],
     "cohortDataTypes": [
       {
         "id": "OGMS:0000015",

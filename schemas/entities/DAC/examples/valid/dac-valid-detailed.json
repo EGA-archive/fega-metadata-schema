@@ -13,6 +13,12 @@
     ],
     "title": "Northern Health Research Data Access Committee",
     "description": "Institutional committee that evaluates requests for controlled access to northern health research datasets and records decisions under the associated EGA Policies.",
+    "additionalAttributes": [
+      {
+        "label": "review meeting frequency",
+        "value": "monthly"
+      }
+    ],
     "status": "released",
     "contactPoint": [
       {

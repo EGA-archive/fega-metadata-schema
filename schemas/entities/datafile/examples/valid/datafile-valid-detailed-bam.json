@@ -11,6 +11,12 @@
     ],
     "fileName": "case2_case2_father_Case2_F.bam",
     "description": "Aligned sequence reads for the case2 father sample.",
+    "additionalAttributes": [
+      {
+        "label": "original archive volume",
+        "value": "Tape 07"
+      }
+    ],
     "fileFormat": {
       "id": "EDAM:format_2572",
       "label": "BAM"

@@ -11,6 +11,12 @@
     ],
     "title": "Peripheral blood collection (venipuncture) - subject PT-0001",
     "description": "Whole blood collected by venipuncture into a K2EDTA lavender-top tube from subject PT-0001 for downstream WGS. Subject fasted 8h prior to draw.",
+    "additionalAttributes": [
+      {
+        "label": "collection worksheet",
+        "value": "WS-0042"
+      }
+    ],
     "hadProtocolCollection": {
       "@id": "ega:EGAL00000000001",
       "@type": [

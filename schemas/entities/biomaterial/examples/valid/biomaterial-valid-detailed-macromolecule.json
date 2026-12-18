@@ -20,6 +20,19 @@
       "@type": "ega:submission"
     },
     "description": "RNA extracted from a blood specimen.",
+    "additionalAttributes": [
+      {
+        "label": "archival specimen"
+      },
+      {
+        "label": "RNA concentration",
+        "value": 42.5,
+        "unit": {
+          "id": "UO:0010050",
+          "label": "nanogram per microliter"
+        }
+      }
+    ],
     "storageConditions": [
       {
         "id": "OBI:0000922",

@@ -17,6 +17,9 @@
   "process-invalid-required-linkage.json": [
     "/used"
   ],
+  "process-invalid-required-parameters.json": [
+    "/parameters"
+  ],
   "process-invalid-type-used.json": [
     "/used/0/@type"
   ]

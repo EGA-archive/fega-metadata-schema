@@ -8,6 +8,12 @@
     "@type": ["ega:submission", "prov:Collection"],
     "title": "Northern Health longitudinal cohort submission",
     "description": "Administrative container for the studies, samples, processes, files and access-control records in the Northern Health longitudinal cohort project.",
+    "additionalAttributes": [
+      {
+        "label": "local transfer batch",
+        "value": "B-42"
+      }
+    ],
     "status": "submitted",
     "components": [
       {

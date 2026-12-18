@@ -15,6 +15,11 @@
       "Synthetic host response study"
     ],
     "description": "Synthetic study metadata record describing genomic and clinical observations used to investigate host response to viral respiratory infection.",
+    "additionalAttributes": [
+      {
+        "label": "participant advisory panel"
+      }
+    ],
     "keyword": [
       "genomics",
       "viral response"

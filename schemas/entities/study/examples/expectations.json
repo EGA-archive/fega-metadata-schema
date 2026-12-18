@@ -1,4 +1,7 @@
 {
+  "study-invalid-attributes-not-array.json": [
+    "/additionalAttributes"
+  ],
   "study-invalid-missing-inSubmission.json": [
     "/inSubmission"
   ],

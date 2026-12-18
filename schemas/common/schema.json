@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/common/schema.json",
-    "meta:version": "1.0.0-draft.6",
+    "meta:version": "1.0.0-draft.7",
     "$async": true,
     "type": "object",
     "title": "EGA common metadata definitions",
@@ -3789,26 +3789,26 @@
         },
 
         "parameterScalarValue": {
-            "title": "Protocol parameter scalar value",
-            "description": "A literal or ontology-backed value supplied as a protocol default or recorded during a process execution.",
+            "title": "Scalar value for a parameter or attribute",
+            "description": "A literal or ontology term used as a protocol default, a process parameter value or an additional attribute value.",
             "anyOf": [
                 {
                     "$ref": "../common/schema.json#/$defs/ontologyTerm"
                 },
                 {
                     "type": "string",
-                    "title": "String parameter value",
+                    "title": "String value",
                     "minLength": 1,
                     "examples": ["example"]
                 },
                 {
                     "type": "number",
-                    "title": "Numeric parameter value",
+                    "title": "Numeric value",
                     "examples": [1]
                 },
                 {
                     "type": "boolean",
-                    "title": "Boolean parameter value",
+                    "title": "Boolean value",
                     "examples": [true]
                 }
             ],
@@ -3870,6 +3870,221 @@
                     "id": "UO:0000017",
                     "label": "micrometer"
                 }
+            ]
+        },
+
+        "additionalAttribute": {
+            "type": "object",
+            "title": "Additional attribute",
+            "description": "Supplementary metadata without a dedicated property. Use these only when the other curated properties, such as Protocol and Process parameters, do not encompass the information.",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#AttributeType",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "mapping_date": "2026-12-17",
+                    "confidence": 1.0
+                },
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "schema:PropertyValue",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "mapping_date": "2026-12-17",
+                    "confidence": 0.9
+                }
+            ],
+            "required": ["label"],
+            "additionalProperties": false,
+            "properties": {
+                "label": {
+                    "title": "Attribute label",
+                    "description": "Name of the attribute. Preserve the original tag when migrating a legacy record.",
+                    "meta:sssomMappings": [
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1crg.1:ExtraAttributesType#tag",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "mapping_date": "2026-12-17",
+                            "confidence": 1.0
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1ebi:SRA.common.xsd#AttributeType/TAG",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "mapping_date": "2026-12-17",
+                            "confidence": 1.0
+                        }
+                    ],
+                    "allOf": [
+                        { "$ref": "../common/schema.json#/$defs/label" }
+                    ],
+                    "examples": [
+                        "archival specimen",
+                        "length",
+                        "color"
+                    ]
+                },
+                "id": {
+                    "title": "Attribute identifier",
+                    "description": "CURIE identifying the attribute named by the label. For an ontology-coded value, use value.id to identify the value (e.g., if the additional attribute is 'colour', with its corresponding label and id, and its value is 'red', with its corresponding label and id).",
+                    "allOf": [
+                        { "$ref": "../common/schema.json#/$defs/curieGeneralPattern" }
+                    ],
+                    "examples": [
+                        "PATO:0000122",
+                        "PATO:0000014"
+                    ]
+                },
+                "description": { "$ref": "../common/schema.json#/$defs/description" },
+                "value": {
+                    "title": "Attribute value",
+                    "description": "A single literal or ontology term representing the value of the attribute. Repeat the attribute for distinct values of the same label (i.e., same lavel, multiple values).",
+                    "meta:sssomMappings": [
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1crg.1:ExtraAttributesType#value",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "mapping_date": "2026-12-17",
+                            "confidence": 1.0
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1ebi:SRA.common.xsd#AttributeType/VALUE",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "mapping_date": "2026-12-17",
+                            "confidence": 1.0
+                        }
+                    ],
+                    "allOf": [
+                        { "$ref": "../common/schema.json#/$defs/parameterScalarValue" }
+                    ],
+                    "examples": [
+                        "batch A",
+                        850,
+                        true,
+                        {
+                            "id": "PATO:0000322",
+                            "label": "red"
+                        }
+                    ]
+                },
+                "unit": {
+                    "title": "Attribute unit",
+                    "description": "Unit of measurement of the attribute. Prefer a Unit Ontology (UO) term where available.",
+                    "meta:sssomMappings": [
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1crg.1:ExtraAttributesType#unit",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "mapping_date": "2026-12-17",
+                            "confidence": 1.0
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1ebi:SRA.common.xsd#AttributeType/UNITS",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "mapping_date": "2026-12-17",
+                            "confidence": 1.0
+                        }
+                    ],
+                    "anyOf": [
+                        { "$ref": "../common/schema.json#/$defs/unitTerm" },
+                        {
+                            "type": "string",
+                            "title": "Unit text",
+                            "minLength": 1,
+                            "examples": [
+                                "µm"
+                            ]
+                        }
+                    ],
+                    "examples": [
+                        {
+                            "id": "UO:0000017",
+                            "label": "micrometer"
+                        },
+                        "µm"
+                    ]
+                }
+            },
+            "examples": [
+                {
+                    "label": "archival specimen"
+                },
+                {
+                    "label": "color",
+                    "id": "PATO:0000014",
+                    "value": {
+                        "id": "PATO:0000322",
+                        "label": "red"
+                    }
+                },
+                {
+                    "label": "length",
+                    "id": "PATO:0000122",
+                    "description": "Length of the tissue section along its longest axis.",
+                    "value": 850,
+                    "unit": {
+                        "id": "UO:0000017",
+                        "label": "micrometer"
+                    }
+                }
+            ]
+        },
+
+        "additionalAttributes": {
+            "type": "array",
+            "title": "Additional attributes",
+            "description": "Supplementary attributes supplied for an entity. Each entry describes one attribute.",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": { "$ref": "../common/schema.json#/$defs/additionalAttribute" },
+            "examples": [
+                [
+                    {
+                        "label": "archival specimen"
+                    }
+                ],
+                [
+                    {
+                        "label": "color",
+                        "id": "PATO:0000014",
+                        "value": {
+                            "id": "PATO:0000322",
+                            "label": "red"
+                        }
+                    },
+                    {
+                        "label": "length",
+                        "id": "PATO:0000122",
+                        "description": "Length of the tissue section along its longest axis.",
+                        "value": 850,
+                        "unit": {
+                            "id": "UO:0000017",
+                            "label": "micrometer"
+                        }
+                    },
+                    {
+                        "label": "slide batch",
+                        "value": "B-42"
+                    }
+                ]
             ]
         },
 

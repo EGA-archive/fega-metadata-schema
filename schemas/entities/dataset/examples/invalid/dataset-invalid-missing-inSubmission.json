@@ -11,6 +11,7 @@
     ],
     "title": "Minimal controlled-access genome dataset",
     "description": "Small controlled-access dataset containing one aligned genome data file.",
+    "additionalAttributes": [],
     "datasetType": [
       "whole genome sequencing"
     ],

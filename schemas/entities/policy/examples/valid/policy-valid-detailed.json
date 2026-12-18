@@ -12,6 +12,12 @@
     ],
     "title": "Northern Health Research Controlled-Access Policy",
     "description": "Data Access Agreement and use conditions for secondary research on the Northern Health Research programme datasets.",
+    "additionalAttributes": [
+      {
+        "label": "committee resolution number",
+        "value": "RES-2025-14"
+      }
+    ],
     "status": "released",
     "governedBy": [
       {

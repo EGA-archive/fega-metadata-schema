@@ -12,6 +12,15 @@
         "affiliation": "schema:affiliation",
         "text": "schema:text",
         "fileFormat": "schema:encodingFormat",
+        "additionalAttributes": {
+            "@id": "schema:additionalProperty",
+            "@container": "@set",
+            "@context": {
+                "id": "schema:identifier",
+                "description": "schema:description",
+                "value": "commonDefinitionsDoc:value"
+            }
+        },
         "modifiers": {
             "@id": "commonDefinitionsDoc:modifiers",
             "@container": "@set"

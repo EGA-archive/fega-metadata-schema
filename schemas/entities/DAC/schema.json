@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/DAC/schema.json",
-  "meta:version": "1.0.0-draft.4",
+  "meta:version": "1.0.0-draft.5",
   "$async": true,
   "type": "object",
   "title": "EGA Data Access Committee metadata schema",
@@ -161,6 +161,24 @@
       "examples": [
         "Committee responsible for reviewing and deciding controlled-access requests for the MyStartUp Genomics programme.",
         "Institutional committee overseeing data-access decisions for approved secondary-use studies."
+      ]
+    },
+
+    "additionalAttributes": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:EGA.dac.xsd#DacType/DAC_ATTRIBUTES",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "mapping_date": "2026-12-18",
+          "confidence": 1.0,
+          "$comment": "there's no mapping to egav1crg of custom attributes for DACs. As of today, there are 50 DACs with custom attributes (some of which ARE informative) and 3600 without them."
+        }
+      ],
+      "allOf": [
+        { "$ref": "../../common/schema.json#/$defs/additionalAttributes" }
       ]
     },
 

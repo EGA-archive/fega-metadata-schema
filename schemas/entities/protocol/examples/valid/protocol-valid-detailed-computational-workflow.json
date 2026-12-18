@@ -11,7 +11,23 @@
       "bioschemastypes:ComputationalWorkflow"
     ],
     "name": "RNA-Seq Data Analysis Pipeline",
+    "parameterSpecifications": [
+      {
+        "@id": "ega:EGAT00000000002#compress-output",
+        "@type": ["bioschemastypes:FormalParameter", "p-plan:Variable"],
+        "label": "compress output files",
+        "datatype": "xsd:boolean",
+        "defaultValue": true,
+        "multipleValues": false
+      }
+    ],
     "description": "Workflow for analysing RNA sequencing data, including quality control, alignment, and differential expression analysis",
+    "additionalAttributes": [
+      {
+        "label": "local SOP code",
+        "value": "SOP-RNA-07"
+      }
+    ],
     "programmingLanguage": [
       "Python",
       "R",

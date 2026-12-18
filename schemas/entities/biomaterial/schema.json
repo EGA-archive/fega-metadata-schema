@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/biomaterial/schema.json",
-  "meta:version": "1.0.0-draft.6",
+  "meta:version": "1.0.0-draft.7",
   "$async": true,
   "type": "object",
   "title": "EGA Biomaterial metadata schema",
@@ -351,6 +351,32 @@
           ],
           "allOf": [
             { "$ref": "../../common/schema.json#/$defs/description" }
+          ]
+        },
+
+        "additionalAttributes": {
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.1:SampleRequest#extra_attributes",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "mapping_date": "2026-12-17",
+              "confidence": 1.0
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1ebi:SRA.sample.xsd#SampleType/SAMPLE_ATTRIBUTES",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "mapping_date": "2026-12-17",
+              "confidence": 1.0
+            }
+          ],
+          "allOf": [
+            { "$ref": "../../common/schema.json#/$defs/additionalAttributes" }
           ]
         },
 

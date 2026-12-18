@@ -27,6 +27,14 @@
           "prov:Activity"
         ],
         "title": "DNA extraction run",
+        "parameters": [
+          {
+            "parameterReference": {
+              "@id": "ega:EGAT00000000004#rnase-treatment"
+            },
+            "value": true
+          }
+        ],
         "hadProtocolCollection": {
           "@id": "ega:EGAL00000000001",
           "@type": "ega:protocolCollection"
@@ -59,9 +67,9 @@
         "version": "1.0.0",
         "hadMember": [
           {
-            "@id": "ega:EGAT00000000001",
+            "@id": "ega:EGAT00000000004",
             "@type": "ega:protocol",
-            "label": "Blood DNA extraction"
+            "label": "Minimal DNA extraction protocol"
           }
         ],
         "inSubmission": {
@@ -70,28 +78,28 @@
         }
       },
       {
-        "@id": "ega:EGAT00000000003",
-        "@type": [
-          "ega:protocol",
-          "prov:Plan",
-          "bioschemastypes:ComputationalWorkflow"
-        ],
-        "name": "Minimal Computational Workflow",
-        "url": "https://example.org/workflows/minimal",
-        "version": "1.0.0",
-        "programmingLanguage": [
-          "Python"
-        ],
-        "creator": [
+        "@id": "ega:EGAT00000000004",
+        "@type": ["ega:protocol", "prov:Plan", "bioschemastypes:LabProtocol"],
+        "name": "Minimal DNA extraction protocol",
+        "parameterSpecifications": [
           {
-            "name": "Jane Doe"
+            "@id": "ega:EGAT00000000004#rnase-treatment",
+            "@type": ["bioschemastypes:FormalParameter", "p-plan:Variable"],
+            "label": "RNase treatment"
           }
         ],
-        "dateCreated": "2026-01-01T00:00:00Z",
-        "license": "https://spdx.org/licenses/Apache-2.0",
-        "sdPublisher": {
-          "name": "European Genome-phenome Archive"
+        "intendedUse": "Extract DNA from an organism Biomaterial.",
+        "bioSample": {
+          "name": "Human blood",
+          "identifier": "UBERON:0000178"
         },
+        "labEquipment": [
+          {"name": "Microcentrifuge"}
+        ],
+        "reagent": [
+          {"name": "Extraction buffer"}
+        ],
+        "keywords": ["DNA extraction"],
         "inSubmission": {
           "@id": "ega:EGA00000000001",
           "@type": "ega:submission"

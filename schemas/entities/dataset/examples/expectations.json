@@ -1,6 +1,7 @@
 {
   "dataset-invalid-missing-inSubmission.json": [
-    "/inSubmission"
+    "/inSubmission",
+    "/additionalAttributes"
   ],
   "dataset-invalid-required-hasPart.json": [
     "/hasPart"

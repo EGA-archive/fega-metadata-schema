@@ -8,6 +8,12 @@
     "@type": ["prov:Plan", "ega:protocolCollection", "prov:Collection"],
     "title": "Whole-genome sequencing preparation and analysis plan",
     "description": "Composite plan covering library preparation and computational whole-genome sequencing analysis.",
+    "additionalAttributes": [
+      {
+        "label": "training required",
+        "value": true
+      }
+    ],
     "version": "2.1.0",
     "hadMember": [
       {

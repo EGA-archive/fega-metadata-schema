@@ -12,6 +12,12 @@
     ],
     "title": "Inherited cardiac disease research programme",
     "description": "A collaborative research programme investigating inherited cardiac disease through family-based sequencing and longitudinal follow-up studies.",
+    "additionalAttributes": [
+      {
+        "label": "consortium work package",
+        "value": "WP3"
+      }
+    ],
     "hasStudy": [
       {
         "@id": "ega:EGAS00001000002",

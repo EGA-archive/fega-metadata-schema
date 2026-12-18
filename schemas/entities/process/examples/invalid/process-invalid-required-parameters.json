@@ -1,0 +1,40 @@
+{
+  "schema": {
+    "$ref": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/process/schema.json"
+  },
+  "data": {
+    "@context": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/process/schema.json",
+    "@id": "ega:EGAA00000000002",
+    "@type": [
+      "ega:process",
+      "prov:Activity"
+    ],
+    "title": "DNA extraction run",
+    "additionalAttributes": [
+      {
+        "label": "collection worksheet",
+        "value": "WS-0042"
+      }
+    ],
+    "hadProtocolCollection": {
+      "@id": "ega:EGAL00000000001",
+      "@type": "ega:protocolCollection"
+    },
+    "used": [
+      {
+        "@id": "ega:EGAN00000000001",
+        "@type": "ega:biomaterial"
+      }
+    ],
+    "generated": [
+      {
+        "@id": "ega:EGAN00000000002",
+        "@type": "ega:biomaterial"
+      }
+    ],
+    "inSubmission": {
+      "@id": "ega:EGA00000000001",
+      "@type": "ega:submission"
+    }
+  }
+}

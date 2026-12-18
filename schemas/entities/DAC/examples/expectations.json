@@ -1,4 +1,7 @@
 {
+  "dac-invalid-attribute-empty-label.json": [
+    "/additionalAttributes/0/label"
+  ],
   "dac-invalid-contact-missing-email.json": [
     "/contactPoint/0/email"
   ],

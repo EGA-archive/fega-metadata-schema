@@ -1,4 +1,7 @@
 {
+  "project-invalid-attribute-empty-unit.json": [
+    "/additionalAttributes/0/unit"
+  ],
   "project-invalid-missing-id.json": [
     "/@id"
   ],

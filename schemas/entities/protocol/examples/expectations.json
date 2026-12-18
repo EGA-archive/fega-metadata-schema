@@ -11,6 +11,9 @@
   "protocol-invalid-required-isBasedOn-id.json": [
     "/isBasedOn/0/@id"
   ],
+  "protocol-invalid-required-parameterSpecifications.json": [
+    "/parameterSpecifications"
+  ],
   "protocol-invalid-type-atType.json": [
     "/@type"
   ]

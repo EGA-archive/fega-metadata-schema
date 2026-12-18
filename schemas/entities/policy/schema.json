@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/policy/schema.json",
-  "meta:version": "1.0.0-draft.4",
+  "meta:version": "1.0.0-draft.5",
   "$async": true,
   "type": "object",
   "title": "EGA policy metadata schema",
@@ -119,6 +119,24 @@
       "examples": [
         "This policy governs access to cancer genomics data for academic research purposes only. Researchers must be affiliated with an accredited institution and agree to maintain data confidentiality.",
         "Data access is restricted to approved studies in rare genetic diseases. Commercial use is prohibited. Researchers must obtain explicit approval from the DAC for any secondary analyses."
+      ]
+    },
+
+    "additionalAttributes": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:EGA.policy.xsd#PolicyType/POLICY_ATTRIBUTES",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "mapping_date": "2026-12-18",
+          "confidence": 1.0,
+          "$comment": "there's no mapping to egav1crg of custom attributes for Policies. As of today, there are 50 policies with custom attributes (probbaly all just the submission-tool-method of ENA; not so informative) and 3700 without them."
+        }
+      ],
+      "allOf": [
+        { "$ref": "../../common/schema.json#/$defs/additionalAttributes" }
       ]
     },
 

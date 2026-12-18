@@ -1,4 +1,7 @@
 {
+  "policy-invalid-attribute-invalid-description.json": [
+    "/additionalAttributes/0/description"
+  ],
   "policy-invalid-empty-policyText.json": [
     "/policyText"
   ],

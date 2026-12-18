@@ -1,4 +1,7 @@
 {
+  "submission-invalid-attribute-not-object.json": [
+    "/additionalAttributes/0"
+  ],
   "submission-invalid-collaborator-missing-access.json": [
     "/components/1/accessLevel"
   ],

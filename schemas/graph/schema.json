@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/graph/schema.json",
-  "meta:version": "1.0.0-draft.7",
+  "meta:version": "1.0.0-draft.8",
   "$async": true,
   "type": "object",
   "title": "EGA Graph metadata schema",
@@ -945,6 +945,14 @@
             "prov:Activity"
           ],
           "title": "DNA extraction run",
+          "parameters": [
+            {
+              "parameterReference": {
+                "@id": "ega:EGAT00000000004#rnase-treatment"
+              },
+              "value": true
+            }
+          ],
           "hadProtocolCollection": {
             "@id": "ega:EGAL00000000001",
             "@type": "ega:protocolCollection"
@@ -989,6 +997,13 @@
             "bioschemastypes:ComputationalWorkflow"
           ],
           "name": "Minimal Computational Workflow",
+          "parameterSpecifications": [
+            {
+              "@id": "ega:EGAT00000000003#compress-output",
+              "@type": ["bioschemastypes:FormalParameter", "p-plan:Variable"],
+              "label": "compress output files"
+            }
+          ],
           "url": "https://example.org/workflows/minimal",
           "version": "1.0.0",
           "programmingLanguage": [

@@ -1,4 +1,7 @@
 {
+  "cohort-invalid-attribute-invalid-id.json": [
+    "/additionalAttributes/0/id"
+  ],
   "cohort-invalid-missing-inSubmission.json": [
     "/inSubmission"
   ],
