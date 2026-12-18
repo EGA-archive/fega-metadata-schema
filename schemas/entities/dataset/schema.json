@@ -498,6 +498,46 @@
             ]
         },
         
+        "expectedReleaseDate": {
+            "type": "string",
+            "title": "Expected release date",
+            "description": "Calendar date (YYYY-MM-DD) on which the submitter expects EGA to publish the Dataset metadata. The actual release may differ and is recorded in 'releaseDate'. Access to the files remains subject to the Dataset policy.",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "dct:available",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "mapping_date": "2026-12-18",
+                    "confidence": 0.9,
+                    "$comment": "Dublin Core covers both past and future availability, while our 'expectedReleaseDate' records the submitter's plan for metadata publication."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:SubmissionFinaliseRequest#expected_release_date",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "mapping_date": "2026-12-18",
+                    "confidence": 1.0
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.submission.xsd#SubmissionType/ACTIONS/ACTION/HOLD/@HoldUntilDate",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "mapping_date": "2026-12-18",
+                    "confidence": 1.0,
+                    "$comment": "Resolve HOLD/@target by accession or refname. We cana apply the date to the targeted Dataset, or to all Datasets in the submission when the target is absent (very likely)."
+                }
+            ],
+            "format": "date",
+            "minLength": 1,
+            "examples": ["2027-06-30", "2028-02-29"]
+        },
+
         "releaseDate": {
             "title": "Release date",
             "description": "The date of formal release of the Dataset.",

@@ -51,6 +51,7 @@
         "@type": "ega:dataset"
       }
     ],
+    "expectedReleaseDate": "2026-03-31",
     "releaseDate": "2026-04-01T00:00:00Z",
     "otherIdentifier": [
       "doi:10.1234/fega.egad00000000001",
