@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/process/schema.json",
-    "meta:version": "1.0.0-draft.6",
+    "meta:version": "1.0.0-draft.7",
     "$async": true,
     "type": "object",
     "title": "EGA process metadata schema",
@@ -225,6 +225,15 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-12-16"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#genome_map_description",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-21"
                 },
                 {
                     "predicate_id": "skos:closeMatch",
@@ -909,6 +918,16 @@
                     "confidence": 0.8,
                     "mapping_date": "2026-12-16",
                     "$comment": "When this process is an analysis setting, resolve chromosomes against the v1 vocabulary and declare a matching protocol parameter before storing its value."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#genome_map_platform",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.6,
+                    "mapping_date": "2026-12-21",
+                    "$comment": "When this process is an analysis setting, resolve genome_map_platform against the v1 vocabulary and declare a matching protocol parameter before storing its value."
                 },
                 {
                     "predicate_id": "skos:narrowMatch",

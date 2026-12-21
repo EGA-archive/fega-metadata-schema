@@ -133,8 +133,8 @@
             "@prefix": true
         },
 
-        "egav1crg.1": "https://submission.ega-archive.org/api/spec/#/schemas/",
-        "egav1crg.2": "https://dac.ega-archive.org/api/spec/#/schemas/",
+        "egav1crg.1": "https://submission.test.ega-archive.org/api/spec/#/schemas/",
+        "egav1crg.2": "https://dac.test.ega-archive.org/api/spec/#/schemas/",
         "egav1ebi": "https://raw.githubusercontent.com/enasequence/webin-xml/2.1.0/src/main/resources/uk/ac/ebi/ena/sra/schema/",
 
         "sameAs": {

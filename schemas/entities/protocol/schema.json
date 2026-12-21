@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/schemas/entities/protocol/schema.json",
-  "meta:version": "1.0.0-draft.6",
+  "meta:version": "1.0.0-draft.7",
   "$async": true,
   "type": "object",
   "title": "EGA protocol metadata schema",
@@ -113,6 +113,17 @@
           {
             "$ref": "../../../standards/json-schema/bioschemas/ComputationalWorkflow_v1.1-DRAFT.json",
             "meta:sssomMappings": [
+              {
+                "predicate_id": "skos:closeMatch",
+                "object_id": "egav1crg.1:AnalysisRequest#program",
+                "mapping_justification": "semapv:ManualMappingCuration",
+                "author_id": ["orcid:0000-0002-7747-6256"],
+                "creator_id": ["orcid:0000-0002-7747-6256"],
+                "confidence": 1.0,
+                "mapping_date": "2026-12-21",
+                "$comment": "We can identify the software application on the computational protocol and retain its version if supplied.",
+                "subject_id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/standards/json-schema/bioschemas/ComputationalWorkflow_v1.1-DRAFT.json#/properties/softwareRequirements"
+              },
               {
                 "predicate_id": "skos:closeMatch",
                 "object_id": "egav1ebi:SRA.common.xsd#PipelineType/PIPE_SECTION/PROGRAM",
