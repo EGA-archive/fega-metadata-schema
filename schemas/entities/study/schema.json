@@ -502,7 +502,8 @@
                     "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1712",
                     "arrayexpress:E-MEXP-1712"
                 ]
-            ]
+            ],
+            "$comment": "Most EGA v1 study links at EBI are (as of 2026-12-21) unlabelled PROJECT or PUBMED references. During migration, we will use the available 'labels' (which we don't have in v2) to help resolve identifiers. We will put publication links in 'publications' and use 'relatedResource' for other resolved links when no more specific relationship applies. We can review unresolved links and IS_PRIMARY flags separately."
         },
         "documentation": {
             "type": ["string", "array"],
