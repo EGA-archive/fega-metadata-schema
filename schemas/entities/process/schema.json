@@ -978,6 +978,106 @@
                     "confidence": 0.6,
                     "mapping_date": "2026-12-16",
                     "$comment": "For a documented execution setting, declare the corresponding protocol parameter and normalize the submitted value."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1crg.1:AnalysisRequest#experiment_types",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.3,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Declare a protocol parameter for the experiment types and reference it from the process. Confidence is very low because I'm hoping we don't need to duplicate this information as a parameter, and instead could have it implicitly when connecting the computational process (i.e., v1 analysis) and the wetlab one (i.e., v1 experiment)."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_TYPE/SEQUENCE_VARIATION/EXPERIMENT_TYPE",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.3,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Declare a protocol parameter for the experiment types and reference it from the process. Confidence is very low because I'm hoping we don't need to duplicate this information as a parameter, and instead could have it implicitly when connecting the computational process (i.e., v1 analysis) and the wetlab one (i.e., v1 experiment)."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_TYPE/SEQUENCE_VARIATION/IMPUTATION",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.5,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "When used as an execution setting, declare a protocol parameter for the imputation flag and reference it from the process."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.analysis.xsd#AnalysisType/ANALYSIS_TYPE/SEQUENCE_ASSEMBLY/MIN_GAP_LENGTH",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "When used as an execution setting, declare a protocol parameter for the minimum gap length and reference it from the process."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.experiment.xsd#LibraryDescriptorType/POOLING_STRATEGY",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "When used as an execution setting, declare a protocol parameter for the library pooling strategy and reference it from the process."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#SpotDescriptorType/SPOT_DECODE_SPEC/SPOT_LENGTH",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "When used as an execution setting, declare a protocol parameter for the spot length in the units used by the platform and reference it from the process."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#ReferenceAssemblyType/STANDARD/@refname",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "When used as an execution setting, declare a protocol parameter for the standard reference assembly name and reference it from the process."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#ReferenceAssemblyType/STANDARD/@accession",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "When used as an execution setting, declare a protocol parameter for the versioned reference assembly accession and reference it from the process."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#ReferenceSequenceType/SEQUENCE/@accession",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "When used as an execution setting, declare a protocol parameter for the versioned reference sequence accession and reference it from the process."
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#ReferenceSequenceType/SEQUENCE/@refname",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.8,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "When used as an execution setting, declare a protocol parameter for the reference sequence name and reference it from the process."
                 }
             ],
             "uniqueItems": true,

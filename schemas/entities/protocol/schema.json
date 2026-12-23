@@ -178,6 +178,28 @@
                 "mapping_date": "2026-12-11",
                 "$comment": "Identify the software application on the computational protocol and retain its version when supplied.",
                 "subject_id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/standards/json-schema/bioschemas/ComputationalWorkflow_v1.1-DRAFT.json#/properties/softwareRequirements"
+              },
+              {
+                "predicate_id": "skos:closeMatch",
+                "object_id": "egav1ebi:SRA.common.xsd#PipelineType/PIPE_SECTION/@section_name",
+                "mapping_justification": "semapv:ManualMappingCuration",
+                "author_id": ["orcid:0000-0002-7747-6256"],
+                "creator_id": ["orcid:0000-0002-7747-6256"],
+                "confidence": 0.9,
+                "mapping_date": "2026-12-23",
+                "$comment": "Use this value when the pipeline section corresponds to a distinct computational protocol.",
+                "subject_id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/standards/json-schema/bioschemas/ComputationalWorkflow_v1.1-DRAFT.json#/properties/name"
+              },
+              {
+                "predicate_id": "skos:closeMatch",
+                "object_id": "egav1ebi:SRA.common.xsd#PipelineType/PIPE_SECTION/NOTES",
+                "mapping_justification": "semapv:ManualMappingCuration",
+                "author_id": ["orcid:0000-0002-7747-6256"],
+                "creator_id": ["orcid:0000-0002-7747-6256"],
+                "confidence": 0.9,
+                "mapping_date": "2026-12-23",
+                "$comment": "Use this value when the pipeline section corresponds to a distinct computational protocol.",
+                "subject_id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/standards/json-schema/bioschemas/ComputationalWorkflow_v1.1-DRAFT.json#/properties/description"
               }
             ]
           }
@@ -445,6 +467,28 @@
                 "confidence": 1.0,
                 "mapping_date": "2026-12-11",
                 "$comment": "Resolve the instrument model and preserve the sequencing platform on the laboratory protocol.",
+                "subject_id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/standards/json-schema/bioschemas/LabProtocol_v0.8-DRAFT.json#/properties/labEquipment"
+              },
+              {
+                "predicate_id": "skos:closeMatch",
+                "object_id": "egav1crg.1:ExperimentResponse#model",
+                "mapping_justification": "semapv:ManualMappingCuration",
+                "author_id": ["orcid:0000-0002-7747-6256"],
+                "creator_id": ["orcid:0000-0002-7747-6256"],
+                "confidence": 0.9,
+                "mapping_date": "2026-12-23",
+                "$comment": "Describe the sequencing instrument using the model and platform together.",
+                "subject_id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/standards/json-schema/bioschemas/LabProtocol_v0.8-DRAFT.json#/properties/labEquipment"
+              },
+              {
+                "predicate_id": "skos:relatedMatch",
+                "object_id": "egav1crg.1:ExperimentResponse#platform",
+                "mapping_justification": "semapv:ManualMappingCuration",
+                "author_id": ["orcid:0000-0002-7747-6256"],
+                "creator_id": ["orcid:0000-0002-7747-6256"],
+                "confidence": 0.9,
+                "mapping_date": "2026-12-23",
+                "$comment": "Describe the sequencing instrument using the model and platform together.",
                 "subject_id": "https://raw.githubusercontent.com/EGA-archive/fega-metadata-schema/main/standards/json-schema/bioschemas/LabProtocol_v0.8-DRAFT.json#/properties/labEquipment"
               }
             ]

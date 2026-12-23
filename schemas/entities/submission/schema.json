@@ -41,6 +41,18 @@
   ],
   "properties": {
     "@id": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:SubmissionResponse#accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "Qualify the retained accession with the ega: prefix."
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/@id"
@@ -167,6 +179,16 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 1.0,
           "mapping_date": "2026-07-21"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:SubmissionResponse#status",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.8,
+          "mapping_date": "2026-12-23",
+          "$comment": "Translate the portal state to a Submission lifecycle term when the two states agree."
         }
       ],
       "allOf": [
@@ -191,6 +213,16 @@
           "confidence": 1,
           "mapping_date": "2026-12-11",
           "$comment": "Construct one component per collaborator with role collaborator."
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:CollaboratorResponse",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.9,
+          "mapping_date": "2026-12-23",
+          "$comment": "Resolve the collaborator account and confirm that the grant is still enabled before resolving it and assigning access."
         }
       ],
       "allOf": [
@@ -462,6 +494,26 @@
                   "confidence": 1,
                   "mapping_date": "2026-12-11",
                   "$comment": "Resolve the numeric user ID (from egav1crg) to the EGA user account identifier (used in EGA v2+)."
+                },
+                {
+                  "predicate_id": "skos:closeMatch",
+                  "object_id": "egav1crg.1:SubmissionSimpleResponse#creator_user_id",
+                  "mapping_justification": "semapv:ManualMappingCuration",
+                  "author_id": ["orcid:0000-0002-7747-6256"],
+                  "creator_id": ["orcid:0000-0002-7747-6256"],
+                  "confidence": 0.9,
+                  "mapping_date": "2026-12-23",
+                  "$comment": "Resolve the user ID to an EGA account."
+                },
+                {
+                  "predicate_id": "skos:closeMatch",
+                  "object_id": "egav1crg.1:SubmissionResponse#creator_username",
+                  "mapping_justification": "semapv:ManualMappingCuration",
+                  "author_id": ["orcid:0000-0002-7747-6256"],
+                  "creator_id": ["orcid:0000-0002-7747-6256"],
+                  "confidence": 0.9,
+                  "mapping_date": "2026-12-23",
+                  "$comment": "Resolve the submission owner username to the corresponding EGA account identifier."
                 }
               ],
               "allOf": [{ "$ref": "../../common/schema.json#/$defs/egaStableIdentifierUserAccount" }]
@@ -485,6 +537,18 @@
           "type": "array",
           "title": "Submission roles",
           "description": "Responsibilities held by the EGA user account. Creator records provenance, owner identifies the current authoritative owner, and collaborator identifies delegated access.",
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:narrowMatch",
+              "object_id": "egav1crg.1:SubmissionSimpleResponse#creator_user_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 0.9,
+              "mapping_date": "2026-12-23",
+              "$comment": "Assign owner to the resolved account."
+            }
+          ],
           "uniqueItems": true,
           "minItems": 1,
           "items": {
@@ -512,6 +576,24 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
               "mapping_date": "2026-07-27"
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.1:SubmissionResponse#access_type",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 0.9,
+              "mapping_date": "2026-12-23"
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.1:CollaboratorResponse#access_type",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-23"
             }
           ],
           "minLength": 1,

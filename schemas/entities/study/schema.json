@@ -58,6 +58,16 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-07-07"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:StudyResponse#accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Qualify the retained accession with the ega: prefix."
                 }
             ],
             "allOf": [
@@ -471,6 +481,16 @@
                     "confidence": 0.9,
                     "mapping_date": "2026-12-11",
                     "$comment": "Resolve the historical (and theoretically deprecated) numeric NCBI Genome Project identifier."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:RepositoryType#url",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Use the repository URL when no more specific study relationship applies."
                 }
             ],
             "minLength": 1,
@@ -566,7 +586,20 @@
             ]
         },
         "modificationDate": {
-            "$ref": "../../common/schema.json#/$defs/modificationDate"
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:StudyResponse#edited_at",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23"
+                }
+            ],
+            "allOf": [
+                { "$ref": "../../common/schema.json#/$defs/modificationDate" }
+            ]
         },
         "submissionDate": {
             "$ref": "../../common/schema.json#/$defs/submissionDate"
@@ -575,7 +608,21 @@
             "$ref": "../../common/schema.json#/$defs/releaseDate"
         },
         "status": {
-            "$ref": "../../common/schema.json#/$defs/status"
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:StudyResponse#status",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Use the matching Submitter Portal lifecycle term."
+                }
+            ],
+            "allOf": [
+                { "$ref": "../../common/schema.json#/$defs/status" }
+            ]
         },
         "version": {
             "$ref": "../../common/schema.json#/$defs/version"

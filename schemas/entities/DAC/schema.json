@@ -72,6 +72,18 @@
   ],
   "properties": {
     "@id": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.2:DacResponse#accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "Qualify the retained accession with the ega: prefix."
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/@id"
@@ -293,6 +305,16 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 0.9,
           "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.2:DacMembersResponse",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.9,
+          "mapping_date": "2026-12-23",
+          "$comment": "Include confirmed DAC members after checking invitation status."
         }
       ],
       "allOf": [
@@ -802,6 +824,16 @@
               "confidence": 1.0,
               "mapping_date": "2026-12-11",
               "$comment": "Add administrator if the egav1crg flag 'is_admin' is true."
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.2:DacMembersResponse#membership_type",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-23",
+              "$comment": "Translate admin to administrator and retain member as member."
             }
           ],
           "uniqueItems": true,
@@ -922,6 +954,15 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
               "mapping_date": "2026-12-11"
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.2:DacMembersResponse#full_name",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-23"
             }
           ],
           "allOf": [
@@ -959,6 +1000,15 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
               "mapping_date": "2026-12-11"
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.2:DacMembersResponse#email",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-23"
             }
           ],
           "format": "email",
@@ -993,6 +1043,15 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "confidence": 1.0,
               "mapping_date": "2026-12-11"
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.2:DacMembersResponse#organisation",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-23"
             }
           ],
           "uniqueItems": true,

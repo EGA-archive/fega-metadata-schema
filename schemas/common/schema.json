@@ -24,6 +24,16 @@
               "creator_id": ["orcid:0000-0002-7747-6256"],
               "mapping_date": "2025-08-27",
               "confidence": 1.0
+            },
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1ebi:SRA.common.xsd#IdentifierType/PRIMARY_ID",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 0.8,
+              "mapping_date": "2026-12-23",
+              "$comment": "Qualify the INSDC identifier with its namespace. Use it as node identity *only if* it is the authoritative identifier of the record."
             }
           ],
           "minLength": 1,
@@ -377,7 +387,21 @@
             "required": ["@id"],
             "properties": {
               "@id": {
-                "$ref": "../common/schema.json#/$defs/@id"
+                "meta:sssomMappings": [
+                  {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#RefObjectType/@accession",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Resolve the referenced accession to the identifier of the corresponding v2 node."
+                  }
+                ],
+                "allOf": [
+                  { "$ref": "../common/schema.json#/$defs/@id" }
+                ]
               },
               "@type": { "$ref": "../common/schema.json#/$defs/@type" }
             },
@@ -2231,6 +2255,36 @@
                             "creator_id": ["orcid:0000-0002-7747-6256"],
                             "confidence": 1,
                             "mapping_date": "2026-12-11"
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1crg.1:FileResponse#unencrypted_checksum_type",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-23",
+                            "$comment": "Normalize the algorithm name (since it's bare string in v1) to MD5 or SHA256 for the corresponding unencrypted checksum."
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1crg.1:FileResponse#encrypted_checksum_type",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-23",
+                            "$comment": "Normalize the algorithm name (since it's bare string in v1) to MD5 or SHA256 for the corresponding encrypted checksum."
+                        },
+                        {
+                            "predicate_id": "skos:closeMatch",
+                            "object_id": "egav1crg.1:ArchiveFileResponse#unencrypted_checksum_type",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-23",
+                            "$comment": "Normalize the algorithm name (since it's bare string in v1) to MD5 or SHA256 for the corresponding unencrypted checksum."
                         }
                     ],
                     "minLength": 1,
@@ -2281,6 +2335,33 @@
                             "creator_id": ["orcid:0000-0002-7747-6256"],
                             "confidence": 0.9,
                             "mapping_date": "2026-12-11"
+                        },
+                        {
+                            "predicate_id": "skos:narrowMatch",
+                            "object_id": "egav1crg.1:FileResponse#unencrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-23"
+                        },
+                        {
+                            "predicate_id": "skos:narrowMatch",
+                            "object_id": "egav1crg.1:FileResponse#encrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-23"
+                        },
+                        {
+                            "predicate_id": "skos:narrowMatch",
+                            "object_id": "egav1crg.1:ArchiveFileResponse#unencrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-23"
                         }
                     ],
                     "minLength": 1,
@@ -2314,6 +2395,36 @@
                             "confidence": 1,
                             "mapping_date": "2026-12-11",
                             "$comment": "For the checksum record constructed from this attribute set appliesTo to unencrypted."
+                        },
+                        {
+                            "predicate_id": "skos:relatedMatch",
+                            "object_id": "egav1crg.1:FileResponse#unencrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-23",
+                            "$comment": "Set appliesTo to unencrypted for this checksum."
+                        },
+                        {
+                            "predicate_id": "skos:relatedMatch",
+                            "object_id": "egav1crg.1:FileResponse#encrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-23",
+                            "$comment": "Set appliesTo to encrypted for this checksum."
+                        },
+                        {
+                            "predicate_id": "skos:relatedMatch",
+                            "object_id": "egav1crg.1:ArchiveFileResponse#unencrypted_checksum",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "author_id": ["orcid:0000-0002-7747-6256"],
+                            "creator_id": ["orcid:0000-0002-7747-6256"],
+                            "confidence": 1.0,
+                            "mapping_date": "2026-12-23",
+                            "$comment": "Set appliesTo to unencrypted for this checksum."
                         }
                     ],
                     "minLength": 1,
@@ -3654,6 +3765,36 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "mapping_date": "2026-03-16",
                     "confidence": 1.0
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.2:DUCType",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Resolve the DUO modifiers and supply the ontology version separately (i.e., in v2 it's a diff. property)."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:EGA.policy.xsd#DataUseType",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Combine the ontology and code as a DUO identifier and resolve the modifiers."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1ebi:EGA.policy.xsd#PolicyType/DATA_USES/DATA_USE",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Create one condition per data use, keeping the modifiers with their permission."
                 }
             ],
             "required": [ "version" ],
@@ -4052,6 +4193,17 @@
             "type": "array",
             "title": "Additional attributes",
             "description": "Supplementary attributes supplied for an entity. Each entry describes one attribute.",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:ExtraAttributesType",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23"
+                }
+            ],
             "uniqueItems": true,
             "minItems": 1,
             "items": { "$ref": "../common/schema.json#/$defs/additionalAttribute" },
@@ -5574,6 +5726,156 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "mapping_date": "2026-07-27",
                     "confidence": 1.0
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:StudyResponse#submission_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Reference the owning Submission by its ega: identifier."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:StudyResponse#submission_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Resolve the provisional ID to the owning Submission"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:SampleResponse#submission_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Reference the owning Submission by its ega: identifier."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:SampleResponse#submission_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Resolve the provisional ID to the owning Submission"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:ExperimentResponse#submission_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Reference the owning Submission by its ega: identifier."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:ExperimentResponse#submission_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Resolve the provisional ID to the owning Submission"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:RunResponse#submission_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Reference the owning Submission by its ega: identifier."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:RunResponse#submission_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Resolve the provisional ID to the owning Submission"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:AnalysisResponse#submission_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Reference the owning Submission by its ega: identifier."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:AnalysisResponse#submission_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Resolve the provisional ID to the owning Submission"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:DatasetResponse#submission_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Reference the owning Submission by its ega: identifier."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:DatasetResponse#submission_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Resolve the provisional ID to the owning Submission"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:FileResponse#submission_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Reference the owning Submission by its ega: identifier."
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:FileResponse#submission_provisional_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Resolve the provisional ID to the owning Submission"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:ArchiveFileResponse#submission_accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Reference the owning Submission by its ega: identifier."
                 }
             ],
             "allOf": [
@@ -5867,6 +6169,17 @@
             "type": "string",
             "title": "Stable identifier for an EGA entity",
             "description": "A stable identifier for an EGA entity",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:relatedMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#ObjectType/@accession",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 0.9,
+                    "mapping_date": "2026-12-23"
+                }
+            ],
             "minLength": 1,
             "pattern": "^ega:EGA(?:[A-Z])?[0-9]{11}$",
             "examples": [

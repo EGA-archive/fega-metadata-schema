@@ -101,6 +101,15 @@
       "creator_id": ["orcid:0000-0002-7747-6256"],
       "confidence": 1,
       "mapping_date": "2026-12-11"
+    },
+    {
+      "predicate_id": "skos:closeMatch",
+      "object_id": "egav1crg.1:ArchiveFileResponse",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 1.0,
+      "mapping_date": "2026-12-23"
     }
   ],
   "required": [
@@ -125,6 +134,38 @@
   ],
   "properties": {
     "@id": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:ArchiveFileResponse#accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "Qualify the retained accession with the ega: prefix."
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:RunResponse#files/accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "Qualify the file accession with the ega: prefix."
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:AnalysisResponse#files/accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "Qualify the file accession with the ega: prefix."
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/@id"
@@ -172,6 +213,36 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 1,
           "mapping_date": "2026-12-11"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:ArchiveFileResponse#display_name",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.9,
+          "mapping_date": "2026-12-23",
+          "$comment": "Only to be used when the archived display name represents the canonical file name! Also take into account that it may contain a filepath."
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:RunResponse#files/filename",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "Extract the file name from the submitted path."
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:AnalysisResponse#files/filename",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "Extract the file name from the submitted path."
         }
       ],
       "allOf": [
@@ -411,6 +482,26 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 1,
           "mapping_date": "2026-06-24"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:FileResponse#filesize",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.9,
+          "mapping_date": "2026-12-23",
+          "$comment": "Careful in case the filesize reflects 'other representation' of the same file (e.g., compressed/uncompressed/unencrypted...)"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:ArchiveFileResponse#filesize",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.9,
+          "mapping_date": "2026-12-23",
+          "$comment": "Careful in case the filesize reflects 'other representation' of the same file (e.g., compressed/uncompressed/unencrypted...)"
         }
       ],
       "anyOf": [
@@ -437,6 +528,18 @@
     "isPartOf": {
       "title": "Is part of",
       "description": "Dataset(s) of which this datafile is a member.",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1crg.1:ArchiveFileResponse#dataset_accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "Resolve the dataset accession to a Dataset reference."
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/isPartOf"
@@ -487,6 +590,18 @@
     "wasGeneratedBy": {
       "title": "Was generated by",
       "description": "Process that generated this datafile.",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:relatedMatch",
+          "object_id": "egav1crg.1:ArchiveFileResponse#run_analysis_accession_id",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 0.8,
+          "mapping_date": "2026-12-23",
+          "$comment": "The referenced run or analysis is similar to the process that generated the file, at least semantically. So we could use this field to infer the 'wasGeneratedBy' field in v2."
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/wasGeneratedBy"

@@ -69,6 +69,16 @@
       "confidence": 1.0,
       "mapping_date": "2026-12-11",
       "$comment": "The main difference between v1 and v2+ is that in the v2+ we are separating the protocols (which in v1 were 'implicit' in the experiment and analysis) from their execution (process)."
+    },
+    {
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "egav1ebi:SRA.common.xsd#PipelineType",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 0.9,
+      "mapping_date": "2026-12-23",
+      "$comment": "We can group the protocols for the pipeline sections and preserve execution dependencies between processes, inferring it all with the information within the 'PipelineType'."
     }
   ],
   "required": ["@id", "@type", "title", "version", "hadMember", "inSubmission"],

@@ -99,6 +99,16 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-01-29"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:DatasetResponse#accession_id",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23",
+                    "$comment": "Qualify the retained accession with the ega: prefix."
                 }
             ],
             "allOf": [
@@ -311,6 +321,15 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-01-29"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:DatasetResponse#edited_at",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23"
                 }
             ],
             "allOf": [
@@ -371,6 +390,15 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-12-11"
+                },
+                {
+                    "predicate_id": "skos:narrowMatch",
+                    "object_id": "egav1ebi:SRA.common.xsd#IdentifierType/SECONDARY_ID",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23"
                 }
             ],
             "uniqueItems": true,
@@ -552,6 +580,15 @@
                     "creator_id": ["orcid:0000-0002-7747-6256"],
                     "confidence": 1.0,
                     "mapping_date": "2026-03-12"
+                },
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:DatasetResponse#released_date",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23"
                 }
             ],
             "allOf": [
@@ -739,6 +776,17 @@
         "status": {
             "title": "Dataset status",
             "description": "The status of the dataset, used to indicate the latest stage of its lifecycle (e.g., released, withdrawn).",
+            "meta:sssomMappings": [
+                {
+                    "predicate_id": "skos:closeMatch",
+                    "object_id": "egav1crg.1:DatasetResponse#status",
+                    "mapping_justification": "semapv:ManualMappingCuration",
+                    "author_id": ["orcid:0000-0002-7747-6256"],
+                    "creator_id": ["orcid:0000-0002-7747-6256"],
+                    "confidence": 1.0,
+                    "mapping_date": "2026-12-23"
+                }
+            ],
             "allOf": [
                 { "$ref": "../../common/schema.json#/$defs/status" }
             ],

@@ -176,6 +176,18 @@
         },
 
         "@id": {
+          "meta:sssomMappings": [
+            {
+              "predicate_id": "skos:closeMatch",
+              "object_id": "egav1crg.1:SampleResponse#accession_id",
+              "mapping_justification": "semapv:ManualMappingCuration",
+              "author_id": ["orcid:0000-0002-7747-6256"],
+              "creator_id": ["orcid:0000-0002-7747-6256"],
+              "confidence": 1.0,
+              "mapping_date": "2026-12-23",
+              "$comment": "Retain the ega: accession on the biomaterial represented by the sample. Assign distinct identifiers to any additional biomaterials."
+            }
+          ],
           "allOf": [
             {
               "$ref": "../../common/schema.json#/$defs/@id"

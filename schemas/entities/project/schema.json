@@ -52,6 +52,16 @@
       "confidence": 0.8,
       "mapping_date": "2026-09-23",
       "comment": "#! In DCAT, a project can be represented as an activity that provides context for research activities"
+    },
+    {
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "egav1ebi:ENA.project.xsd#ProjectType",
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "author_id": ["orcid:0000-0002-7747-6256"],
+      "creator_id": ["orcid:0000-0002-7747-6256"],
+      "confidence": 0.7,
+      "mapping_date": "2026-12-23",
+      "$comment": "In v1 we wouldn't have projects per se, but since ENA mixed projects and studies, we may need this mapping eventually to map legacy submissions."
     }
   ],
   "required": [
@@ -149,6 +159,16 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 1.0,
           "mapping_date": "2026-12-16"
+        },
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1ebi:ENA.project.xsd#ProjectType/TITLE",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "In v1 we wouldn't have projects per se, but since ENA mixed projects and studies, we may need this mapping eventually to map legacy submissions."
         }
       ],
       "allOf": [
@@ -164,6 +184,18 @@
 
     "alternativeTitle": {
       "description": "Other names or acronyms used for the research initiative.",
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:ENA.project.xsd#ProjectType/NAME",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "In v1 we wouldn't have projects per se, but since ENA mixed projects and studies, we may need this mapping eventually to map legacy submissions."
+        }
+      ],
       "allOf": [
         {
           "$ref": "../../common/schema.json#/$defs/alternativeLabels"
@@ -202,6 +234,16 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 1.0,
           "mapping_date": "2026-09-23"
+        },
+        {
+          "predicate_id": "skos:exactMatch",
+          "object_id": "egav1ebi:ENA.project.xsd#ProjectType/DESCRIPTION",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "In v1 we wouldn't have projects per se, but since ENA mixed projects and studies, we may need this mapping eventually to map legacy submissions."
         }
       ],
       "allOf": [
@@ -214,7 +256,23 @@
       ]
     },
 
-    "additionalAttributes": { "$ref": "../../common/schema.json#/$defs/additionalAttributes" },
+    "additionalAttributes": {
+      "meta:sssomMappings": [
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:ENA.project.xsd#ProjectType/PROJECT_ATTRIBUTES",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "In v1 we wouldn't have projects per se, but since ENA mixed projects and studies, we may need this mapping eventually to map legacy submissions."
+        }
+      ],
+      "allOf": [
+        { "$ref": "../../common/schema.json#/$defs/additionalAttributes" }
+      ]
+    },
 
     "keyword": {
       "allOf": [
@@ -462,6 +520,26 @@
           "creator_id": ["orcid:0000-0002-7747-6256"],
           "confidence": 1.0,
           "mapping_date": "2026-09-23"
+        },
+        {
+          "predicate_id": "skos:closeMatch",
+          "object_id": "egav1ebi:ENA.project.xsd#ProjectType/RELATED_PROJECTS/RELATED_PROJECT/CHILD_PROJECT/@accession",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "In v1 we wouldn't have projects per se, but since ENA mixed projects and studies, we may need this mapping eventually to map legacy submissions."
+        },
+        {
+          "predicate_id": "skos:relatedMatch",
+          "object_id": "egav1ebi:ENA.project.xsd#ProjectType/RELATED_PROJECTS/RELATED_PROJECT/PARENT_PROJECT/@accession",
+          "mapping_justification": "semapv:ManualMappingCuration",
+          "author_id": ["orcid:0000-0002-7747-6256"],
+          "creator_id": ["orcid:0000-0002-7747-6256"],
+          "confidence": 1.0,
+          "mapping_date": "2026-12-23",
+          "$comment": "In v1 we wouldn't have projects per se, but since ENA mixed projects and studies, we may need this mapping eventually to map legacy submissions."
         }
       ],
       "allOf": [
